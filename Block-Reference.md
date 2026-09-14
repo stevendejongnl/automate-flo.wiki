@@ -1,6 +1,6 @@
 # Block Reference
 
-Every block type `automate_flo` currently supports, with its Automate UI name, numeric type ID, Java inheritance chain, and exact field layout. All 13 have a real fixture in `tests/fixtures/` that was pushed to an actual Automate 1.53.2 install via adb and confirmed accepted (see [[Testing]]).
+Every block type `automate_flo` currently supports, with its Automate UI name, numeric type ID, Java inheritance chain, and exact field layout. All 25 have a real fixture in `tests/fixtures/` that was pushed to an actual Automate 1.53.2 install via adb and confirmed accepted (see [[Testing]]).
 
 Fields marked "OBJECT ref, null" are legal to omit — Automate accepted every fixture below with these fields absent.
 
@@ -154,6 +154,109 @@ varResponseBody      (VariableExpr or null)
 varResponseHeaders   (VariableExpr or null)
 ```
 
+## ExpressionDecision — id 1058
+
+"Expression" in the UI. Extends `Decision` **directly** — unlike every other Decision-family block above, it does NOT extend `IntermittentDecision` and has **no `continuity` field**. Confirmed both from the source's class declaration and empirically: writing a continuity object here (matching the shape of the other Decision blocks) misaligned every field after it and Automate flatly rejected the file with "Failed to read flow".
+
+```
+header
+onPositive, onNegative
+expression   (any expression object, e.g. StringExpr/DoubleExpr)
+```
+
+## Label — id 1288
+
+"Label" in the UI. Extends `Action`. A connectable jump-target anchor with one extra field.
+
+```
+header, onComplete
+value   (OBJECT ref, the label's name/id expression, null legal)
+```
+
+`Goto` (id 1287, the block that jumps *to* a `Label`) is **not implemented**. Its field layout is a `uvarint` count followed by that many object-refs into already-written `Label` nodes, plus a dynamic `labelValue` expression — meaningfully more involved than everything else added so far, and skipped for now. `Label` itself is still useful standalone as a no-op anchor reachable via any other block's `onComplete`.
+
+## ClipboardSet — id 1033
+
+"Set clipboard" in the UI. Extends `Action`.
+
+```
+header, onComplete
+text, htmlText, uri, mimeType, label, sensitive   (all OBJECT refs, null legal)
+```
+
+At least one of `text`/`htmlText`/`uri` is needed for the block to do anything at runtime, but the file imports fine with all of them absent.
+
+## ClipboardGet — id 1032
+
+"Get clipboard" in the UI. Extends `IntermittentAction` extends `Action`.
+
+```
+header, onComplete
+continuity
+varContent   (VariableExpr or null)
+```
+
+## WifiEnabled — id 1147
+
+"Wifi enabled?" in the UI. Extends `IntermittentDecision` extends `Decision` **directly** — no fields beyond the Decision base (onPositive, onNegative, continuity).
+
+```
+header
+onPositive, onNegative, continuity
+```
+
+`BluetoothEnabled` (id 1155) is identical in shape — same base classes, zero extra fields.
+
+## WifiSetState — id 1149
+
+"Set wifi state" in the UI. Extends `SetStateAction` extends `Action`.
+
+```
+header, onComplete
+state   (OBJECT ref, boolean-valued expression)
+```
+
+`BluetoothSetState` (id 1156) is identical in shape.
+
+**Important:** `state` is typed `InterfaceC1601v0` like every other expression field and evaluated at runtime by truthiness (nonzero number or non-empty string = true) — it is **not** the raw boxed-`Boolean` wire type (id 1, `BooleanExpr` in this library's terms). A raw boxed `Boolean` does not implement `InterfaceC1601v0`, and Automate rejected a generated file that used one directly ("Failed to read flow"). Encode boolean state as `DoubleExpr(1.0)`/`DoubleExpr(0.0)` instead — this library's `WifiSetState(..., state=True/False)` constructor does this conversion for you.
+
+## ScreenBrightness — id 1113
+
+"Screen brightness" in the UI. Extends `LevelDecision` extends `IntermittentDecision` extends `Decision`.
+
+```
+header
+onPositive, onNegative, continuity, minLevel, maxLevel, varLevel
+scale, auto, varAuto, varAdjustment
+```
+
+## ScreenBrightnessSet — id 1114
+
+"Set screen brightness" in the UI. Extends `Action`.
+
+```
+header, onComplete
+level, scale, auto, adjustment
+```
+
+## DeviceKeepAwake — id 1115
+
+"Keep device awake" in the UI. Extends `Action`.
+
+```
+header, onComplete
+wakeState, wifiState, wakeup
+```
+
+## LogAppend — id 1093
+
+"Append to log" in the UI. Extends `Action`.
+
+```
+header, onComplete
+message, whenLogging
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
@@ -161,8 +264,9 @@ Not full blocks, but the wrapper types used for field values — see [[Format Sp
 | type_id | name | used for |
 |---|---|---|
 | 106 | StringExpr (`K3.W`) | plain string literals (package names, messages, URLs, ...) |
-| 104 | DoubleExpr (`K3.J`) | plain numeric literals (`Delay`'s duration) |
+| 104 | DoubleExpr (`K3.J`) | plain numeric literals (`Delay`'s duration); also used to encode boolean-valued expression fields as 1.0/0.0 (see `WifiSetState` above) |
 | 102 | VariableExpr (`I3.l`) | variable name/reference fields |
+| 1 | BooleanExpr (boxed `java.lang.Boolean`) | a raw boxed boolean value — does **not** implement `InterfaceC1601v0`, so it cannot be used directly wherever an expression field is expected (confirmed the hard way, see `WifiSetState` above); included in this library for completeness/round-tripping, not recommended for writing new fields |
 
 ## Extending this list
 
