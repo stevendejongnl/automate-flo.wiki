@@ -493,6 +493,16 @@ onPositive, onNegative, continuity
 minLevel, maxLevel, varLevel
 ```
 
+## AndroidVersion — id 1244
+
+"Android version" in the UI. Extends `Decision` **directly** -- onPositive/onNegative, then its own minLevel/maxLevel/varLevel fields, but **no continuity field**. Same "Decision used directly" family as `ExpressionDecision`/`AccountPick`/`ActivityStartResult` -- despite sharing field *names* with `LevelDecision`, it is not a `LevelDecision` subclass on the wire (no continuity slot).
+
+```
+header
+onPositive, onNegative
+minLevel, maxLevel, varLevel
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
