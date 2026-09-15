@@ -347,6 +347,41 @@ accountType (OBJECT ref, null)
 authority (OBJECT ref, null)
 ```
 
+## ActivityStartVoice — id 1346
+
+"App start voice" in the UI. Extends `IntentAction` directly with no
+overrides of its own — exactly the same base 8 fields as `ActivityStart`
+(packageName..flags), without `ActivityStart`'s own extra
+activityOptions/chooser fields.
+
+```
+header, onComplete
+packageName (StringExpr, required)
+className, action, uri, mimeType, categories, extras, flags (OBJECT refs, null)
+```
+
+## ActivityStartResult — id 1002
+
+"App start for result" in the UI. Extends `ActivityIntentDecision` extends
+`IntentDecision` extends `Decision`. A subtlety in the source:
+`Decision.S()` calls its `u(dVar)` hook — overridden here to write
+timeout/startActivity/notificationChannelId — *before*
+`IntentDecision.S()` appends its own packageName..flags fields, so those
+two parent classes' fields interleave in the wire format rather than
+appearing as two separate contiguous blocks.
+
+```
+header, onPositive, onNegative
+timeout (OBJECT ref, null)
+startActivity (OBJECT ref, null)
+notificationChannelId (OBJECT ref, null)
+packageName (StringExpr, required)
+className, action, uri, mimeType, categories, extras, flags (OBJECT refs, null)
+activityOptions (OBJECT ref, null)
+varResultUri (VariableExpr, null)
+varResultExtras (VariableExpr, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
