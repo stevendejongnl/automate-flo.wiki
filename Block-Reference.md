@@ -685,6 +685,39 @@ varInterfaceUri (OBJECT ref, VariableExpr or null)
 varHostCategory (OBJECT ref, VariableExpr or null)
 ```
 
+## ArrayAdd — id 1009
+
+"Add array element" in the UI. Extends `ArraySubscriptAction` extends `Action` -- `index`/`varArray` duplicated inline per this library's convention (not a shared Python base, since only ArrayAdd/ArrayRemove/ArraySet share them). Fields: `index` (numeric expression), `varArray` (VariableExpr), `value` (generic expression field, wrapped via `wrap_str`).
+
+```
+header, onComplete
+index    (OBJECT ref, numeric expression, null)
+varArray (OBJECT ref, VariableExpr or null)
+value    (OBJECT ref, string expression, null)
+```
+
+## ArrayRemove — id 1010
+
+"Remove array element" in the UI. Same `ArraySubscriptAction` shape as `ArrayAdd`, but its own field is `varOldValue` (VariableExpr, raw pass-through) instead of a value to write.
+
+```
+header, onComplete
+index       (OBJECT ref, numeric expression, null)
+varArray    (OBJECT ref, VariableExpr or null)
+varOldValue (OBJECT ref, VariableExpr or null)
+```
+
+## ArraySet — id 1011
+
+"Set array element" in the UI. Identical wire shape to `ArrayAdd` (index/varArray/value) -- same fields, different UI semantics (overwrite vs. insert).
+
+```
+header, onComplete
+index    (OBJECT ref, numeric expression, null)
+varArray (OBJECT ref, VariableExpr or null)
+value    (OBJECT ref, string expression, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
