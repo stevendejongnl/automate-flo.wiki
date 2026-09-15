@@ -512,6 +512,19 @@ header, onComplete
 packageName (OBJECT ref, string expression -- literal wrapper via StringExpr)
 ```
 
+## AppForeground — id 1006
+
+"App foreground" in the UI. Extends `IntermittentDecision` extends `Decision` directly, plus four extra fields: `packageName`/`className` (nullable string expressions), `varForegroundPackageName`/`varForegroundClassName` (nullable `VariableExpr`, raw pass-through, no wrapping).
+
+```
+header
+onPositive, onNegative, continuity
+packageName (OBJECT ref, string expression, null)
+className   (OBJECT ref, string expression, null)
+varForegroundPackageName (OBJECT ref, VariableExpr or null)
+varForegroundClassName   (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
