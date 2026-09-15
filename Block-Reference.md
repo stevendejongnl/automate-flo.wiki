@@ -736,6 +736,28 @@ varIntentExtras         (OBJECT ref, VariableExpr or null)
 varWebUri               (OBJECT ref, VariableExpr or null)
 ```
 
+## AtmosphericPressure — id 1014
+
+"Atmospheric pressure" in the UI. Extends `SensorLevelDecision` extends `LevelDecision` extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative, not onComplete. No extra fields beyond `minLevel`/`maxLevel`/`varLevel` (same shape as `AmbientLight`/`AmbientTemperature`).
+
+```
+header
+onPositive, onNegative, continuity
+minLevel (OBJECT ref, numeric expression, null)
+maxLevel (OBJECT ref, numeric expression, null)
+varLevel (OBJECT ref, VariableExpr or null)
+```
+
+## AtomicAdd — id 1253
+
+"Atomic add" in the UI. Extends `AtomicAction` extends `Action` -- `varAtomic` duplicated inline per this library's convention (shared by AtomicAdd/AtomicClearAll/AtomicCompareAndStore/AtomicLoad/AtomicStore, not modeled as a shared Python base). Fields: `varAtomic` (VariableExpr), `delta` (numeric expression).
+
+```
+header, onComplete
+varAtomic (OBJECT ref, VariableExpr or null)
+delta     (OBJECT ref, numeric expression, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
