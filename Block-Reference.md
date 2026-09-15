@@ -656,6 +656,23 @@ states                (OBJECT ref, numeric expression, null)
 varPackageName        (OBJECT ref, VariableExpr or null)
 ```
 
+## AppUsage — id 1310
+
+"App usage" in the UI. Extends `Action` directly. Fields (all version gates satisfied at version 114): `minTimestamp`, `maxTimestamp`, `interval` (numeric expressions), `packageName` (string expression), `statistic` (numeric expression), `varUsageDuration`, `varLastUsedTimestamp`, `varStatsStartTimestamp`, `varStatsEndTimestamp` (VariableExpr, raw pass-through).
+
+```
+header, onComplete
+minTimestamp           (OBJECT ref, numeric expression, null)
+maxTimestamp           (OBJECT ref, numeric expression, null)
+interval                (OBJECT ref, numeric expression, null)
+packageName             (OBJECT ref, string expression, null)
+statistic                (OBJECT ref, numeric expression, null)
+varUsageDuration         (OBJECT ref, VariableExpr or null)
+varLastUsedTimestamp     (OBJECT ref, VariableExpr or null)
+varStatsStartTimestamp   (OBJECT ref, VariableExpr or null)
+varStatsEndTimestamp     (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
