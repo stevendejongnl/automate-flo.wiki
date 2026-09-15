@@ -304,6 +304,21 @@ varPickedAccountName (VariableExpr, null)
 varPickedAccountType (VariableExpr, null)
 ```
 
+## AccountSyncEnabled — id 1019
+
+"Account sync enabled?" in the UI. Extends `IntermittentDecision` directly
+(onPositive/onNegative/continuity). The live edit screen shows a "Pick
+account" picker widget instead of separate text fields, but all three
+underlying fields (accountName/accountType/authority) are always present
+in the wire format per source. Confirmed null-safe on the real device.
+
+```
+header, onPositive, onNegative, continuity
+accountName (OBJECT ref, null)
+accountType (OBJECT ref, null)
+authority (OBJECT ref, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
