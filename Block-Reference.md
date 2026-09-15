@@ -464,6 +464,15 @@ soundUri  (OBJECT ref, string expression, null)
 vibrate   (OBJECT ref, boolean expression, null)
 ```
 
+## AlternativeLaunch — id 1336
+
+"Alternative launch" in the UI. Extends `Action` directly -- one nullable `title` string-expression field.
+
+```
+header, onComplete
+title (OBJECT ref, string expression, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
