@@ -269,6 +269,19 @@ header, onComplete
 displayId (OBJECT ref, null)
 ```
 
+## AccountGenericAdd — id 1236
+
+"Account generic add" in the UI, category Content. Extends `Action`.
+Confirmed via the live edit screen: exactly 3 text fields in this order
+(Account name, Username, Password), all legal to leave null.
+
+```
+header, onComplete
+accountName (OBJECT ref, null)
+username (OBJECT ref, null)
+password (OBJECT ref, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
