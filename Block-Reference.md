@@ -503,6 +503,15 @@ onPositive, onNegative
 minLevel, maxLevel, varLevel
 ```
 
+## AppClearCache — id 1235
+
+"Clear app cache" in the UI. Extends `PackageAction` extends `Action` -- one `packageName` field. Identical in shape to `AppKill`.
+
+```
+header, onComplete
+packageName (OBJECT ref, string expression -- literal wrapper via StringExpr)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
