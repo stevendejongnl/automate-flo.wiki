@@ -640,6 +640,22 @@ opstr       (OBJECT ref, string expression, null)
 mode        (OBJECT ref, numeric expression, null)
 ```
 
+## AppPick — id 1237
+
+"App pick" in the UI. Extends `ActivityDecision` extends `Decision` directly -- no continuity field. `Decision.S()` writes onPositive/onNegative, then the `ActivityDecision` trio (`timeout`/`startActivity`/`notificationChannelId`, duplicated inline per this library's convention), then `AppPick`'s own `flagsInclude`/`flagsExclude`/`states` (numeric expressions) and `varPackageName` (VariableExpr). Launches Android's real app-picker Activity at runtime, but the `.flo` encoding itself needs no special escape hatch -- every field is an ordinary optional expression.
+
+```
+header
+onPositive, onNegative
+timeout               (OBJECT ref, numeric expression, null)
+startActivity         (OBJECT ref, numeric expression, null)
+notificationChannelId (OBJECT ref, string expression, null)
+flagsInclude          (OBJECT ref, numeric expression, null)
+flagsExclude          (OBJECT ref, numeric expression, null)
+states                (OBJECT ref, numeric expression, null)
+varPackageName        (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
