@@ -5,10 +5,12 @@ Every block type `automate_flo` currently supports, with its Automate UI name, n
 Fields marked "OBJECT ref, null" are legal to omit — Automate accepted every fixture below with these fields absent.
 
 ## FlowBeginning — id 1072
+[Official docs](https://llamalab.com/automate/doc/block/flow_beginning.html)
 
 The flow's entry point. See [[Format Specification]] for its field layout (it's slightly different from every other block, since it's not an `Action` or `Decision`).
 
 ## AppKill — id 1221
+[Official docs](https://llamalab.com/automate/doc/block/app_kill.html)
 
 "Kill app" in the UI. Extends `Action`.
 
@@ -18,6 +20,7 @@ packageName   (StringExpr)
 ```
 
 ## ActivityStart — id 1001
+[Official docs](https://llamalab.com/automate/doc/block/activity_start.html)
 
 "App start" in the UI. Extends `IntentAction` extends `Action`. Field order confirmed both from decompiled source (`IntentAction.r()`/`t()`) **and** by opening the real edit screen in the app — the on-screen field order (Package, Activity class, Action, Data URI, MIME type, Category, Extras, Flags) matches exactly.
 
@@ -30,6 +33,7 @@ chooser           (OBJECT ref, null)
 ```
 
 ## Delay — id 1046
+[Official docs](https://llamalab.com/automate/doc/block/delay.html)
 
 Extends `IntermittentAction` extends `Action`.
 
@@ -41,6 +45,7 @@ duration     (DoubleExpr — seconds)
 ```
 
 ## CarModeEnabled — id 1201
+[Official docs](https://llamalab.com/automate/doc/block/car_mode_enabled.html)
 
 "Car mode enabled?" in the UI. Extends `IntermittentDecision` extends `Decision` — **no `onComplete`**, branches instead.
 
@@ -54,6 +59,7 @@ continuity   (OBJECT ref, boxed Integer, null = default)
 ```
 
 ## ToastShow — id 1120
+[Official docs](https://llamalab.com/automate/doc/block/toast_show.html)
 
 "Show toast message" in the UI. Extends `IntermittentAction` extends `Action`.
 
@@ -65,6 +71,7 @@ duration     (OBJECT ref, null = default)
 ```
 
 ## NotificationShow — id 1103
+[Official docs](https://llamalab.com/automate/doc/block/notification_show.html)
 
 "Show notification" in the UI. Extends `IntermittentDecision` extends `Decision` — `onPositive` fires when the notification is tapped, `onNegative` when it's dismissed or times out.
 
@@ -82,6 +89,7 @@ varInterfaceUri   (VariableExpr or null)
 Source has many `if version >= N` gates for older-format backward compatibility; all of them resolve to "always write" at version 114, so the field list above is exhaustive for files this library produces.
 
 ## SmsSend — id 1122
+[Official docs](https://llamalab.com/automate/doc/block/sms_send.html)
 
 "Send SMS" in the UI. Extends `IntermittentAction` extends `Action`.
 
@@ -92,6 +100,7 @@ varMultipartCount   (VariableExpr or null)
 ```
 
 ## VariableAssign — id 1012
+[Official docs](https://llamalab.com/automate/doc/block/variable_assign.html)
 
 "Assign variable" in the UI. Extends `Action`.
 
@@ -104,6 +113,7 @@ variable   (VariableExpr — required at runtime; Automate throws
 ```
 
 ## WifiNetworkConnected — id 1146
+[Official docs](https://llamalab.com/automate/doc/block/wifi_network_connected.html)
 
 "Wifi network connected?" in the UI. Extends `IntermittentDecision` extends `Decision`.
 
@@ -117,6 +127,7 @@ varConnectedLinkSpeed, varConnectedFrequency, varConnectedIpAddress
 ```
 
 ## BluetoothDeviceConnected — id 1153
+[Official docs](https://llamalab.com/automate/doc/block/bluetooth_device_connected.html)
 
 "Bluetooth device connected?" in the UI. Extends `IntermittentDecision` extends `Decision`.
 
@@ -130,6 +141,7 @@ varConnectedDeviceAddress, varConnectedDeviceName, varConnectedDeviceClass
 Leaving `deviceAddress`/`deviceName` both null matches "any device" in the UI — no device-picker interaction was needed to build a valid flow.
 
 ## BatteryLevel — id 1021
+[Official docs](https://llamalab.com/automate/doc/block/battery_level.html)
 
 "Battery level" in the UI. Extends `LevelDecision` extends `IntermittentDecision` extends `Decision`.
 
@@ -141,6 +153,7 @@ varLevel   (VariableExpr or null)
 ```
 
 ## HttpRequest — id 1087
+[Official docs](https://llamalab.com/automate/doc/block/http_request.html)
 
 "HTTP request" in the UI. Extends `Action` directly (no legacy version gates below 114, so the field list is straightforward).
 
@@ -155,6 +168,7 @@ varResponseHeaders   (VariableExpr or null)
 ```
 
 ## ExpressionDecision — id 1058
+[Official docs](https://llamalab.com/automate/doc/block/expression_decision.html)
 
 "Expression" in the UI. Extends `Decision` **directly** — unlike every other Decision-family block above, it does NOT extend `IntermittentDecision` and has **no `continuity` field**. Confirmed both from the source's class declaration and empirically: writing a continuity object here (matching the shape of the other Decision blocks) misaligned every field after it and Automate flatly rejected the file with "Failed to read flow".
 
@@ -165,6 +179,7 @@ expression   (any expression object, e.g. StringExpr/DoubleExpr)
 ```
 
 ## Label — id 1288
+[Official docs](https://llamalab.com/automate/doc/block/label.html)
 
 "Label" in the UI. Extends `Action`. A connectable jump-target anchor with one extra field.
 
@@ -176,6 +191,7 @@ value   (OBJECT ref, the label's name/id expression, null legal)
 `Goto` (id 1287, the block that jumps *to* a `Label`) is **not implemented**. Its field layout is a `uvarint` count followed by that many object-refs into already-written `Label` nodes, plus a dynamic `labelValue` expression — meaningfully more involved than everything else added so far, and skipped for now. `Label` itself is still useful standalone as a no-op anchor reachable via any other block's `onComplete`.
 
 ## ClipboardSet — id 1033
+[Official docs](https://llamalab.com/automate/doc/block/clipboard_set.html)
 
 "Set clipboard" in the UI. Extends `Action`.
 
@@ -187,6 +203,7 @@ text, htmlText, uri, mimeType, label, sensitive   (all OBJECT refs, null legal)
 At least one of `text`/`htmlText`/`uri` is needed for the block to do anything at runtime, but the file imports fine with all of them absent.
 
 ## ClipboardGet — id 1032
+[Official docs](https://llamalab.com/automate/doc/block/clipboard_get.html)
 
 "Get clipboard" in the UI. Extends `IntermittentAction` extends `Action`.
 
@@ -197,6 +214,7 @@ varContent   (VariableExpr or null)
 ```
 
 ## WifiEnabled — id 1147
+[Official docs](https://llamalab.com/automate/doc/block/wifi_enabled.html)
 
 "Wifi enabled?" in the UI. Extends `IntermittentDecision` extends `Decision` **directly** — no fields beyond the Decision base (onPositive, onNegative, continuity).
 
@@ -205,9 +223,10 @@ header
 onPositive, onNegative, continuity
 ```
 
-`BluetoothEnabled` (id 1155) is identical in shape — same base classes, zero extra fields.
+[`BluetoothEnabled`](https://llamalab.com/automate/doc/block/bluetooth_enabled.html) (id 1155) is identical in shape — same base classes, zero extra fields.
 
 ## WifiSetState — id 1149
+[Official docs](https://llamalab.com/automate/doc/block/wifi_set_state.html)
 
 "Set wifi state" in the UI. Extends `SetStateAction` extends `Action`.
 
@@ -216,11 +235,12 @@ header, onComplete
 state   (OBJECT ref, boolean-valued expression)
 ```
 
-`BluetoothSetState` (id 1156) is identical in shape.
+[`BluetoothSetState`](https://llamalab.com/automate/doc/block/bluetooth_set_state.html) (id 1156) is identical in shape.
 
 **Important:** `state` is typed `InterfaceC1601v0` like every other expression field and evaluated at runtime by truthiness (nonzero number or non-empty string = true) — it is **not** the raw boxed-`Boolean` wire type (id 1, `BooleanExpr` in this library's terms). A raw boxed `Boolean` does not implement `InterfaceC1601v0`, and Automate rejected a generated file that used one directly ("Failed to read flow"). Encode boolean state as `DoubleExpr(1.0)`/`DoubleExpr(0.0)` instead — this library's `WifiSetState(..., state=True/False)` constructor does this conversion for you.
 
 ## ScreenBrightness — id 1113
+[Official docs](https://llamalab.com/automate/doc/block/screen_brightness.html)
 
 "Screen brightness" in the UI. Extends `LevelDecision` extends `IntermittentDecision` extends `Decision`.
 
@@ -231,6 +251,7 @@ scale, auto, varAuto, varAdjustment
 ```
 
 ## ScreenBrightnessSet — id 1114
+[Official docs](https://llamalab.com/automate/doc/block/screen_brightness_set.html)
 
 "Set screen brightness" in the UI. Extends `Action`.
 
@@ -240,6 +261,7 @@ level, scale, auto, adjustment
 ```
 
 ## DeviceKeepAwake — id 1115
+[Official docs](https://llamalab.com/automate/doc/block/device_keep_awake.html)
 
 "Keep device awake" in the UI. Extends `Action`.
 
@@ -249,6 +271,7 @@ wakeState, wifiState, wakeup
 ```
 
 ## LogAppend — id 1093
+[Official docs](https://llamalab.com/automate/doc/block/log_append.html)
 
 "Append to log" in the UI. Extends `Action`.
 
@@ -258,6 +281,7 @@ message, whenLogging
 ```
 
 ## AccessibilityButton — id 1334
+[Official docs](https://llamalab.com/automate/doc/block/accessibility_button.html)
 
 "Accessibility button" in the UI. Extends `Action`. `displayId` is an
 `OBJECT ref` field left null in every sample -- the live edit screen shows
@@ -270,6 +294,7 @@ displayId (OBJECT ref, null)
 ```
 
 ## AccountGenericAdd — id 1236
+[Official docs](https://llamalab.com/automate/doc/block/account_generic_add.html)
 
 "Account generic add" in the UI, category Content. Extends `Action`.
 Confirmed via the live edit screen: exactly 3 text fields in this order
@@ -283,6 +308,7 @@ password (OBJECT ref, null)
 ```
 
 ## AccountPick — id 1000
+[Official docs](https://llamalab.com/automate/doc/block/account_pick.html)
 
 "Account pick?" in the UI. Extends `ActivityDecision` extends `Decision`
 directly (like `ExpressionDecision`, no continuity field). The live edit
@@ -305,6 +331,7 @@ varPickedAccountType (VariableExpr, null)
 ```
 
 ## AccountSyncEnabled — id 1019
+[Official docs](https://llamalab.com/automate/doc/block/account_sync_enabled.html)
 
 "Account sync enabled?" in the UI. Extends `IntermittentDecision` directly
 (onPositive/onNegative/continuity). The live edit screen shows a "Pick
@@ -320,6 +347,7 @@ authority (OBJECT ref, null)
 ```
 
 ## AccountSyncRequest — id 1230
+[Official docs](https://llamalab.com/automate/doc/block/account_sync_request.html)
 
 "Account sync request" in the UI. Extends `Action` directly. Confirmed
 null-safe on the real device.
@@ -332,6 +360,7 @@ authority (OBJECT ref, null)
 ```
 
 ## AccountSyncSetState — id 1020
+[Official docs](https://llamalab.com/automate/doc/block/account_sync_set_state.html)
 
 "Account sync set state" in the UI. Extends `SetStateAction` extends
 `Action` directly (same base class as `WifiSetState`/`BluetoothSetState`),
@@ -348,6 +377,7 @@ authority (OBJECT ref, null)
 ```
 
 ## ActivityStartVoice — id 1346
+[Official docs](https://llamalab.com/automate/doc/block/activity_start_voice.html)
 
 "App start voice" in the UI. Extends `IntentAction` directly with no
 overrides of its own — exactly the same base 8 fields as `ActivityStart`
@@ -361,6 +391,7 @@ className, action, uri, mimeType, categories, extras, flags (OBJECT refs, null)
 ```
 
 ## ActivityStartResult — id 1002
+[Official docs](https://llamalab.com/automate/doc/block/activity_start_result.html)
 
 "App start for result" in the UI. Extends `ActivityIntentDecision` extends
 `IntentDecision` extends `Decision`. A subtlety in the source:
@@ -383,6 +414,7 @@ varResultExtras (VariableExpr, null)
 ```
 
 ## AdbShellCommand — id 1342
+[Official docs](https://llamalab.com/automate/doc/block/adb_shell_command.html)
 
 "ADB shell command" in the UI. Extends `AdbAction` extends `Action` — a
 new base class in this batch, shared with `AdbProtocolSet`, adding
@@ -402,6 +434,7 @@ varExitCode (VariableExpr, null)
 ```
 
 ## AdbProtocolSet — id 1380
+[Official docs](https://llamalab.com/automate/doc/block/adb_protocol_set.html)
 
 "ADB protocol set" in the UI. Extends `AdbAction` extends `Action` — same
 host/port/security/alias fields as `AdbShellCommand`, then its own
@@ -418,6 +451,7 @@ tcpipPort (OBJECT ref, null)
 ```
 
 ## AirplaneModeEnabled — id 1003
+[Official docs](https://llamalab.com/automate/doc/block/airplane_mode_enabled.html)
 
 "Airplane mode enabled?" in the UI. Extends `IntermittentDecision` extends `Decision` **directly** — no fields beyond the Decision base (onPositive, onNegative, continuity).
 
@@ -429,6 +463,7 @@ onPositive, onNegative, continuity
 Identical in shape to `WifiEnabled`/`BluetoothEnabled`.
 
 ## AirplaneModeSetState — id 1165
+[Official docs](https://llamalab.com/automate/doc/block/airplane_mode_set_state.html)
 
 "Set airplane mode state" in the UI. Extends `SetStateAction` extends `Action`.
 
@@ -440,6 +475,7 @@ state   (OBJECT ref, boolean-valued expression)
 Identical in shape to `WifiSetState`/`BluetoothSetState` -- same boolean-expression encoding caveat applies (see `WifiSetState` above).
 
 ## Alarm — id 1210
+[Official docs](https://llamalab.com/automate/doc/block/alarm.html)
 
 "Alarm" in the UI. Extends `IntermittentDecision` extends `Decision` directly, plus one extra field: `varAlarmTimestamp`, a `VariableExpr` reference (or null) the block writes the next alarm's epoch-seconds trigger time into.
 
@@ -452,6 +488,7 @@ varAlarmTimestamp (OBJECT ref, VariableExpr or null)
 Same raw pass-through convention as `LevelDecision`'s `varLevel` -- no wrapping, caller passes a `VariableExpr` instance or `None` directly.
 
 ## AlarmAdd — id 1182
+[Official docs](https://llamalab.com/automate/doc/block/alarm_add.html)
 
 "Add alarm" in the UI. Extends `Action` directly.
 
@@ -465,6 +502,7 @@ vibrate   (OBJECT ref, boolean expression, null)
 ```
 
 ## AlternativeLaunch — id 1336
+[Official docs](https://llamalab.com/automate/doc/block/alternative_launch.html)
 
 "Alternative launch" in the UI. Extends `Action` directly -- one nullable `title` string-expression field.
 
@@ -474,6 +512,7 @@ title (OBJECT ref, string expression, null)
 ```
 
 ## AmbientLight — id 1004
+[Official docs](https://llamalab.com/automate/doc/block/ambient_light.html)
 
 "Ambient light" in the UI. Extends `LevelDecision` extends `IntermittentDecision` extends `Decision` -- no extra fields beyond minLevel/maxLevel/varLevel. Identical in shape to `BatteryLevel`; the real class extends an intermediate `SensorLevelDecision` for its runtime sensor-polling behavior, but that adds no wire-serialized fields.
 
@@ -484,6 +523,7 @@ minLevel, maxLevel, varLevel
 ```
 
 ## AmbientTemperature — id 1005
+[Official docs](https://llamalab.com/automate/doc/block/ambient_temperature.html)
 
 "Ambient temperature" in the UI. Identical in shape to `AmbientLight`/`BatteryLevel` -- `LevelDecision`, no extra fields.
 
@@ -494,6 +534,7 @@ minLevel, maxLevel, varLevel
 ```
 
 ## AndroidVersion — id 1244
+[Official docs](https://llamalab.com/automate/doc/block/android_version.html)
 
 "Android version" in the UI. Extends `Decision` **directly** -- onPositive/onNegative, then its own minLevel/maxLevel/varLevel fields, but **no continuity field**. Same "Decision used directly" family as `ExpressionDecision`/`AccountPick`/`ActivityStartResult` -- despite sharing field *names* with `LevelDecision`, it is not a `LevelDecision` subclass on the wire (no continuity slot).
 
@@ -504,6 +545,7 @@ minLevel, maxLevel, varLevel
 ```
 
 ## AppClearCache — id 1235
+[Official docs](https://llamalab.com/automate/doc/block/app_clear_cache.html)
 
 "Clear app cache" in the UI. Extends `PackageAction` extends `Action` -- one `packageName` field. Identical in shape to `AppKill`.
 
@@ -513,6 +555,7 @@ packageName (OBJECT ref, string expression -- literal wrapper via StringExpr)
 ```
 
 ## AppForeground — id 1006
+[Official docs](https://llamalab.com/automate/doc/block/app_foreground.html)
 
 "App foreground" in the UI. Extends `IntermittentDecision` extends `Decision` directly, plus four extra fields: `packageName`/`className` (nullable string expressions), `varForegroundPackageName`/`varForegroundClassName` (nullable `VariableExpr`, raw pass-through, no wrapping).
 
@@ -526,6 +569,7 @@ varForegroundClassName   (OBJECT ref, VariableExpr or null)
 ```
 
 ## AppInstalled — id 1007
+[Official docs](https://llamalab.com/automate/doc/block/app_installed.html)
 
 "App installed?" in the UI. Extends `IntermittentDecision` directly, plus `packageName` (nullable string expression) and 8 variable-reference fields (raw `VariableExpr`, no wrapping): `varPackageName`, `varDisplayName`, `varVersionCode`, `varVersionName`, `varCacheSize`, `varDataSize`, `varCodeSize`, `varSourceDirs`. Several are version-gated in source (19/48/48/64/64/64/96) but all gates are always satisfied at this library's target version 114.
 
@@ -538,6 +582,7 @@ varCacheSize, varDataSize, varCodeSize, varSourceDirs (OBJECT ref, VariableExpr 
 ```
 
 ## AppKillBackground — id 1008
+[Official docs](https://llamalab.com/automate/doc/block/app_kill_background.html)
 
 "Kill app background" in the UI. Extends `PackageAction` extends `Action` -- one `packageName` field. Identical in shape to `AppClearCache`/`AppKill`.
 
@@ -547,6 +592,7 @@ packageName (OBJECT ref, string expression -- literal wrapper via StringExpr)
 ```
 
 ## AppList — id 1305
+[Official docs](https://llamalab.com/automate/doc/block/app_list.html)
 
 "List apps" in the UI. Extends `Action` directly. Four optional numeric-expression fields (`flagsInclude`, `flagsExclude`, `states`, `categories` -- bitmask/enum values, wrapped via `wrap_double`), then two variable-reference fields (`varPackageNames`, `varDisplayNames`, raw pass-through).
 
@@ -557,6 +603,7 @@ varPackageNames, varDisplayNames (OBJECT ref, VariableExpr or null, x2)
 ```
 
 ## AppNotificationsEnabled — id 1242
+[Official docs](https://llamalab.com/automate/doc/block/app_notifications_enabled.html)
 
 "App notifications enabled?" in the UI. Extends `Decision` **directly** -- onPositive/onNegative only, no continuity, plus one `packageName` string-expression field. Same "Decision used directly" family as `AndroidVersion`/`ExpressionDecision`/`AccountPick`/`ActivityStartResult`.
 
@@ -567,6 +614,7 @@ packageName (OBJECT ref, string expression, null)
 ```
 
 ## AppNotificationsPriorityGet — id 1306
+[Official docs](https://llamalab.com/automate/doc/block/app_notifications_priority_get.html)
 
 "Get app notifications priority" in the UI. Extends `Action` directly -- `packageName` (string expression), `varPriority` (VariableExpr, raw pass-through).
 
@@ -577,6 +625,7 @@ varPriority (OBJECT ref, VariableExpr or null)
 ```
 
 ## AppNotificationsPrioritySet — id 1307
+[Official docs](https://llamalab.com/automate/doc/block/app_notifications_priority_set.html)
 
 "Set app notifications priority" in the UI. Extends `Action` directly -- `packageName` (string expression), `priority` (numeric expression, wrapped via `wrap_double`).
 
@@ -587,6 +636,7 @@ priority    (OBJECT ref, numeric expression, null)
 ```
 
 ## AppNotificationsSetState — id 1243
+[Official docs](https://llamalab.com/automate/doc/block/app_notifications_set_state.html)
 
 "Set app notifications state" in the UI. Extends `Action` directly -- `packageName` (string expression), `state` (boolean-valued expression, wrapped via `wrap_bool` -- same pattern as `WifiSetState`).
 
@@ -597,6 +647,7 @@ state       (OBJECT ref, boolean-valued expression via DoubleExpr 1.0/0.0, null)
 ```
 
 ## AppNotificationsVisibilityGet — id 1308
+[Official docs](https://llamalab.com/automate/doc/block/app_notifications_visibility_get.html)
 
 "Get app notifications visibility" in the UI. Extends `Action` directly -- `packageName` (string expression), `varVisibility` (VariableExpr, raw pass-through). Same shape as `AppNotificationsPriorityGet`.
 
@@ -607,6 +658,7 @@ varVisibility (OBJECT ref, VariableExpr or null)
 ```
 
 ## AppNotificationsVisibilitySet — id 1309
+[Official docs](https://llamalab.com/automate/doc/block/app_notifications_visibility_set.html)
 
 "Set app notifications visibility" in the UI. Extends `Action` directly -- `packageName` (string expression), `visibility` (numeric expression, wrapped via `wrap_double`). Same shape as `AppNotificationsPrioritySet`.
 
@@ -617,6 +669,7 @@ visibility  (OBJECT ref, numeric expression, null)
 ```
 
 ## AppOpMode — id 1250
+[Official docs](https://llamalab.com/automate/doc/block/app_op_mode.html)
 
 "App op mode" in the UI. Extends `Decision` **directly** -- onPositive/onNegative only, no continuity. Fields: `packageName` (string expression), `opstr` (string expression -- the app-op name, e.g. `"android:fine_location"`), `mode` (numeric expression, wrapped via `wrap_double`), `varCurrentMode` (VariableExpr, raw pass-through). Same "Decision used directly" family as `AndroidVersion`/`AppNotificationsEnabled`/`ExpressionDecision`/`AccountPick`/`ActivityStartResult`.
 
@@ -630,6 +683,7 @@ varCurrentMode (OBJECT ref, VariableExpr or null)
 ```
 
 ## AppOpModeSet — id 1251
+[Official docs](https://llamalab.com/automate/doc/block/app_op_mode_set.html)
 
 "Set app op mode" in the UI. Extends `PackageAction` extends `Action` -- `packageName` (string expression), then `opstr` (string expression, the app-op name), `mode` (numeric expression, wrapped via `wrap_double`).
 
@@ -641,6 +695,7 @@ mode        (OBJECT ref, numeric expression, null)
 ```
 
 ## AppPick — id 1237
+[Official docs](https://llamalab.com/automate/doc/block/app_pick.html)
 
 "App pick" in the UI. Extends `ActivityDecision` extends `Decision` directly -- no continuity field. `Decision.S()` writes onPositive/onNegative, then the `ActivityDecision` trio (`timeout`/`startActivity`/`notificationChannelId`, duplicated inline per this library's convention), then `AppPick`'s own `flagsInclude`/`flagsExclude`/`states` (numeric expressions) and `varPackageName` (VariableExpr). Launches Android's real app-picker Activity at runtime, but the `.flo` encoding itself needs no special escape hatch -- every field is an ordinary optional expression.
 
@@ -657,6 +712,7 @@ varPackageName        (OBJECT ref, VariableExpr or null)
 ```
 
 ## AppUsage — id 1310
+[Official docs](https://llamalab.com/automate/doc/block/app_usage.html)
 
 "App usage" in the UI. Extends `Action` directly. Fields (all version gates satisfied at version 114): `minTimestamp`, `maxTimestamp`, `interval` (numeric expressions), `packageName` (string expression), `statistic` (numeric expression), `varUsageDuration`, `varLastUsedTimestamp`, `varStatsStartTimestamp`, `varStatsEndTimestamp` (VariableExpr, raw pass-through).
 
@@ -674,6 +730,7 @@ varStatsEndTimestamp     (OBJECT ref, VariableExpr or null)
 ```
 
 ## AppWidgetConfigure — id 1421
+[Official docs](https://llamalab.com/automate/doc/block/appwidget_configure.html)
 
 "App widget configure" in the UI. Extends `Action` directly, no version gates. Fields: `title` (string expression), `hostCategories` (numeric expression), `varInterfaceUri`, `varHostCategory` (VariableExpr, raw pass-through).
 
@@ -686,6 +743,7 @@ varHostCategory (OBJECT ref, VariableExpr or null)
 ```
 
 ## ArrayAdd — id 1009
+[Official docs](https://llamalab.com/automate/doc/block/array_add.html)
 
 "Add array element" in the UI. Extends `ArraySubscriptAction` extends `Action` -- `index`/`varArray` duplicated inline per this library's convention (not a shared Python base, since only ArrayAdd/ArrayRemove/ArraySet share them). Fields: `index` (numeric expression), `varArray` (VariableExpr), `value` (generic expression field, wrapped via `wrap_str`).
 
@@ -697,6 +755,7 @@ value    (OBJECT ref, string expression, null)
 ```
 
 ## ArrayRemove — id 1010
+[Official docs](https://llamalab.com/automate/doc/block/array_remove.html)
 
 "Remove array element" in the UI. Same `ArraySubscriptAction` shape as `ArrayAdd`, but its own field is `varOldValue` (VariableExpr, raw pass-through) instead of a value to write.
 
@@ -708,6 +767,7 @@ varOldValue (OBJECT ref, VariableExpr or null)
 ```
 
 ## ArraySet — id 1011
+[Official docs](https://llamalab.com/automate/doc/block/array_set.html)
 
 "Set array element" in the UI. Identical wire shape to `ArrayAdd` (index/varArray/value) -- same fields, different UI semantics (overwrite vs. insert).
 
@@ -719,6 +779,7 @@ value    (OBJECT ref, string expression, null)
 ```
 
 ## AssistRequest — id 1013
+[Official docs](https://llamalab.com/automate/doc/block/assist_request.html)
 
 "Assist request" in the UI. Extends `Action` directly, all version gates satisfied at version 114. Fields: `title` (string expression), `visibility` (numeric expression), then eight VariableExpr fields (raw pass-through): `varPackageName`, `varActivityClassName`, `varIntentAction`, `varIntentCategories`, `varIntentUri`, `varIntentMimeType`, `varIntentExtras`, `varWebUri`.
 
@@ -737,6 +798,7 @@ varWebUri               (OBJECT ref, VariableExpr or null)
 ```
 
 ## AtmosphericPressure — id 1014
+[Official docs](https://llamalab.com/automate/doc/block/atmospheric_pressure.html)
 
 "Atmospheric pressure" in the UI. Extends `SensorLevelDecision` extends `LevelDecision` extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative, not onComplete. No extra fields beyond `minLevel`/`maxLevel`/`varLevel` (same shape as `AmbientLight`/`AmbientTemperature`).
 
@@ -749,6 +811,7 @@ varLevel (OBJECT ref, VariableExpr or null)
 ```
 
 ## AtomicAdd — id 1253
+[Official docs](https://llamalab.com/automate/doc/block/atomic_add.html)
 
 "Atomic add" in the UI. Extends `AtomicAction` extends `Action` -- `varAtomic` duplicated inline per this library's convention (shared by AtomicAdd/AtomicClearAll/AtomicCompareAndStore/AtomicLoad/AtomicStore, not modeled as a shared Python base). Fields: `varAtomic` (VariableExpr), `delta` (numeric expression).
 
@@ -759,6 +822,7 @@ delta     (OBJECT ref, numeric expression, null)
 ```
 
 ## AtomicClearAll — id 1254
+[Official docs](https://llamalab.com/automate/doc/block/atomic_clear_all.html)
 
 "Atomic clear all" in the UI. Extends `Action` directly -- no extra fields at all (clears every atomic-variable register for the flow, no configuration).
 
@@ -767,6 +831,7 @@ header, onComplete
 ```
 
 ## AtomicCompareAndStore — id 1255
+[Official docs](https://llamalab.com/automate/doc/block/atomic_cas.html)
 
 "Atomic compare and store" in the UI. Extends `AtomicDecision` extends `Decision` -- onPositive/onNegative, not onComplete. `varAtomic`/`expect` duplicated inline per this library's convention (see `AtomicAdd`).
 
@@ -778,6 +843,7 @@ expect    (OBJECT ref, generic expression, null)
 ```
 
 ## AtomicLoad — id 1256
+[Official docs](https://llamalab.com/automate/doc/block/atomic_load.html)
 
 "Atomic load" in the UI. Extends `AtomicAction` extends `Action` -- `varAtomic` duplicated inline (see `AtomicAdd`). Single field: `varAtomic` (VariableExpr) -- loads the previously atomically-stored value back into this variable.
 
@@ -787,6 +853,7 @@ varAtomic (OBJECT ref, VariableExpr or null)
 ```
 
 ## AtomicStore — id 1257
+[Official docs](https://llamalab.com/automate/doc/block/atomic_store.html)
 
 "Atomic store" in the UI. Extends `AtomicAction` extends `Action` -- `varAtomic` duplicated inline (see `AtomicAdd`). Single field: `varAtomic` (VariableExpr) -- atomically stores this variable's current value.
 
@@ -796,6 +863,7 @@ varAtomic (OBJECT ref, VariableExpr or null)
 ```
 
 ## AttentionLight — id 1205
+[Official docs](https://llamalab.com/automate/doc/block/attention_light.html)
 
 "Attention light" in the UI. Extends `SetStateAction` extends `Action` -- `state` duplicated inline per this library's convention (not modeled as a shared Python base, same as `AtomicAction`). Fields, in order: `state` (generic expression, inherited from SetStateAction), `color` (generic expression, this block's own).
 
@@ -806,6 +874,7 @@ color (OBJECT ref, generic expression, null)
 ```
 
 ## AudioDeviceConnected — id 1329
+[Official docs](https://llamalab.com/automate/doc/block/audio_device_connected.html)
 
 "Audio device connected?" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. All fields below are version-gated in the app (some require version>=110) but this library always writes version 114, so every gate is always satisfied and every field is always present.
 
@@ -818,6 +887,7 @@ varConnectedDeviceAddress, varConnectedDeviceId (OBJECT ref, VariableExpr or nul
 ```
 
 ## AudioDeviceRecording — id 1349
+[Official docs](https://llamalab.com/automate/doc/block/audio_device_recording.html)
 
 "Audio device recording?" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity.
 
@@ -829,6 +899,7 @@ varRecordingDeviceType, varRecordingDeviceBrand, varRecordedAudioSource (OBJECT 
 ```
 
 ## AudioPlayerControl — id 1152
+[Official docs](https://llamalab.com/automate/doc/block/audio_player_control.html)
 
 "Audio player control" in the UI. Extends `Action` directly. The `position` field is version-gated (version>=79) in the app but this library always writes version 114, so it is always present.
 
@@ -838,6 +909,7 @@ command, position, method, packageName, className (OBJECT ref, generic expressio
 ```
 
 ## AudioRecordStart — id 1015
+[Official docs](https://llamalab.com/automate/doc/block/audio_record_start.html)
 
 "Start audio recording" in the UI. Extends `IntermittentAction` extends `Action` -- onComplete/continuity. `audioDeviceId` (version>=110) and `focus` (version>=80) are version-gated in the app but this library always writes version 114, so both are always present. `notificationChannelId` has a pre-77 compatibility-wrapping branch in the app's reader that never triggers at version 114, so it is read/written as a plain generic expression here.
 
@@ -849,6 +921,7 @@ varAudioFile (OBJECT ref, VariableExpr or null)
 ```
 
 ## AudioRecordStop — id 1016
+[Official docs](https://llamalab.com/automate/doc/block/audio_record_stop.html)
 
 "Stop audio recording" in the UI. Extends `Action` directly -- no extra fields (stops whatever recording `AudioRecordStart` started).
 
@@ -857,6 +930,7 @@ header, onComplete
 ```
 
 ## AudioStreamMuted — id 1317
+[Official docs](https://llamalab.com/automate/doc/block/audio_stream_muted.html)
 
 "Audio stream muted?" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. Single field: `stream` (generic expression).
 
@@ -867,6 +941,7 @@ stream (OBJECT ref, generic expression, null)
 ```
 
 ## AudioStreamSetMute — id 1318
+[Official docs](https://llamalab.com/automate/doc/block/audio_stream_set_mute.html)
 
 "Set audio stream mute" in the UI. Extends `SetStateAction` extends `Action` -- `state` duplicated inline (see `AttentionLight`). Fields, in order: `state` (inherited from SetStateAction), `stream`, `playSound`, `showPopup` (this block's own).
 
@@ -876,6 +951,7 @@ state, stream, playSound, showPopup (OBJECT ref, generic expression, null)
 ```
 
 ## AudioVolume — id 1017
+[Official docs](https://llamalab.com/automate/doc/block/audio_volume.html)
 
 "Audio volume" in the UI. Extends `LevelDecision` extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity/minLevel/maxLevel/varLevel. Single extra field: `stream` (generic expression), written after varLevel.
 
@@ -888,6 +964,7 @@ stream (OBJECT ref, generic expression, null)
 ```
 
 ## AudioVolumeSet — id 1018
+[Official docs](https://llamalab.com/automate/doc/block/audio_volume_set.html)
 
 "Set audio volume" in the UI. Extends `Action` directly. Fields, in order: `stream`, `level`, `playSound`, `showPopup` (all generic expressions).
 
@@ -897,6 +974,7 @@ stream, level, playSound, showPopup (OBJECT ref, generic expression, null)
 ```
 
 ## BarcodeScan — id 1411
+[Official docs](https://llamalab.com/automate/doc/block/barcode_scan.html)
 
 "Scan barcode" in the UI. Extends `Action` directly. Fields, in order: `uri`, `formats` (generic expressions), `varRawValues`, `varFormats`, `varBoundingBoxes` (VariableExpr output vars).
 
@@ -907,6 +985,7 @@ varRawValues, varFormats, varBoundingBoxes (OBJECT ref, VariableExpr or null)
 ```
 
 ## BatteryCharging — id 1369
+[Official docs](https://llamalab.com/automate/doc/block/battery_charging.html)
 
 "Battery charging?" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. Single field: `varUntilFullyCharged` (VariableExpr output var).
 
@@ -917,6 +996,7 @@ varUntilFullyCharged (OBJECT ref, VariableExpr or null)
 ```
 
 ## BatteryProperties — id 1370
+[Official docs](https://llamalab.com/automate/doc/block/battery_properties.html)
 
 "Battery properties" in the UI. Extends `Action` directly. 9 output-variable fields, in order: `varCapacity`, `varRemainingPercent`, `varRemainingCharge`, `varRemainingEnergy`, `varUsageCurrentNow`, `varUsageCurrentAverage`, `varVoltage`, `varTemperature`, `varTechnology` (all VariableExpr).
 
@@ -928,6 +1008,7 @@ varTechnology (OBJECT ref, VariableExpr or null)
 ```
 
 ## BluetoothDeviceActiveSet — id 1383
+[Official docs](https://llamalab.com/automate/doc/block/bluetooth_device_active_set.html)
 
 "Set active Bluetooth device" in the UI. Extends `Decision` directly (no continuity field, like `AndroidVersion`/`ActivityStartResult`). Fields, in order: `profile` (generic expression), `deviceAddress`, `deviceName` (both wrapped so plain Python strings can be passed directly, like `BluetoothDeviceConnected`).
 
@@ -939,6 +1020,7 @@ deviceAddress, deviceName (OBJECT ref, StringExpr or null)
 ```
 
 ## BluetoothDeviceBondCreate — id 1371
+[Official docs](https://llamalab.com/automate/doc/block/bluetooth_device_bond_create.html)
 
 "Create Bluetooth device bond" in the UI. Extends `Decision` directly (no continuity field). Fields, in order: `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`).
 
@@ -949,6 +1031,7 @@ deviceAddress, deviceName (OBJECT ref, StringExpr or null)
 ```
 
 ## BluetoothDeviceBondRemove — id 1393
+[Official docs](https://llamalab.com/automate/doc/block/bluetooth_device_bond_remove.html)
 
 "Remove Bluetooth device bond" in the UI. Extends `Decision` directly (no continuity field). Fields, in order: `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`).
 
@@ -959,6 +1042,7 @@ deviceAddress, deviceName (OBJECT ref, StringExpr or null)
 ```
 
 ## BluetoothDeviceConnect — id 1211
+[Official docs](https://llamalab.com/automate/doc/block/bluetooth_device_connect.html)
 
 "Connect Bluetooth device" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. Fields, in order: `profile` (generic expression), `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`).
 
@@ -970,6 +1054,7 @@ deviceAddress, deviceName (OBJECT ref, StringExpr or null)
 ```
 
 ## BluetoothDeviceDisconnect — id 1270
+[Official docs](https://llamalab.com/automate/doc/block/bluetooth_device_disconnect.html)
 
 "Disconnect Bluetooth device" in the UI. Extends `Action` directly. Fields, in order: `profile` (generic expression), `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`).
 
@@ -980,6 +1065,7 @@ deviceAddress, deviceName (OBJECT ref, StringExpr or null)
 ```
 
 ## BluetoothDevicePick — id 1154
+[Official docs](https://llamalab.com/automate/doc/block/bluetooth_device_pick.html)
 
 "Pick Bluetooth device" in the UI. Extends `ActivityDecision` extends `Decision` -- onPositive/onNegative, not onComplete. `ActivityDecision`'s own fields (`timeout`, `startActivity`, `notificationChannelId`) duplicated inline per this library's convention (see `ActivityStartResult`), followed by this block's own fields. `deviceClass` (version>=39) and `pairedOnly` (version>=108) are version-gated in the app but this library always writes version 114, so both are always present.
 
@@ -992,6 +1078,7 @@ varDeviceName, varDeviceAddress, varDeviceClass (OBJECT ref, VariableExpr or nul
 ```
 
 ## BluetoothDeviceScan — id 1277
+[Official docs](https://llamalab.com/automate/doc/block/bluetooth_device_scan.html)
 
 "Scan Bluetooth devices" in the UI. Extends `Action` directly. `connectableOnly` (version>=97), `varDeviceAdvertisements` (version>=54), `varDeviceRssis` (version>=52) are version-gated in the app but this library always writes version 114, so all are always present.
 
@@ -1002,6 +1089,7 @@ varDeviceNames, varDeviceAddresses, varDeviceAdvertisements, varDeviceRssis (OBJ
 ```
 
 ## BluetoothGattRead — id 1372
+[Official docs](https://llamalab.com/automate/doc/block/bluetooth_gatt_read.html)
 
 "Read Bluetooth GATT characteristic" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. Fields, in order: `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`), `serviceUuid`, `serviceInstanceId`, `characteristicUuid`, `characteristicInstanceId`, `valueFormat`, `valueOffset` (generic expressions), `varResult` (VariableExpr output var).
 
