@@ -718,6 +718,24 @@ varArray (OBJECT ref, VariableExpr or null)
 value    (OBJECT ref, string expression, null)
 ```
 
+## AssistRequest — id 1013
+
+"Assist request" in the UI. Extends `Action` directly, all version gates satisfied at version 114. Fields: `title` (string expression), `visibility` (numeric expression), then eight VariableExpr fields (raw pass-through): `varPackageName`, `varActivityClassName`, `varIntentAction`, `varIntentCategories`, `varIntentUri`, `varIntentMimeType`, `varIntentExtras`, `varWebUri`.
+
+```
+header, onComplete
+title                  (OBJECT ref, string expression, null)
+visibility              (OBJECT ref, numeric expression, null)
+varPackageName          (OBJECT ref, VariableExpr or null)
+varActivityClassName    (OBJECT ref, VariableExpr or null)
+varIntentAction         (OBJECT ref, VariableExpr or null)
+varIntentCategories     (OBJECT ref, VariableExpr or null)
+varIntentUri            (OBJECT ref, VariableExpr or null)
+varIntentMimeType       (OBJECT ref, VariableExpr or null)
+varIntentExtras         (OBJECT ref, VariableExpr or null)
+varWebUri               (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
