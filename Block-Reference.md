@@ -382,6 +382,41 @@ varResultUri (VariableExpr, null)
 varResultExtras (VariableExpr, null)
 ```
 
+## AdbShellCommand — id 1342
+
+"ADB shell command" in the UI. Extends `AdbAction` extends `Action` — a
+new base class in this batch, shared with `AdbProtocolSet`, adding
+host/port/security/alias (ADB-over-network connection details) ahead of
+each subclass's own fields.
+
+```
+header, onComplete
+host (OBJECT ref, null)
+port (OBJECT ref, null)
+security (OBJECT ref, null)
+alias (OBJECT ref, null)
+command (OBJECT ref, null; StringExpr when a plain str is passed)
+varStdout (VariableExpr, null)
+varStderr (VariableExpr, null)
+varExitCode (VariableExpr, null)
+```
+
+## AdbProtocolSet — id 1380
+
+"ADB protocol set" in the UI. Extends `AdbAction` extends `Action` — same
+host/port/security/alias fields as `AdbShellCommand`, then its own
+protocol/tcpipPort.
+
+```
+header, onComplete
+host (OBJECT ref, null)
+port (OBJECT ref, null)
+security (OBJECT ref, null)
+alias (OBJECT ref, null)
+protocol (OBJECT ref, null)
+tcpipPort (OBJECT ref, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
