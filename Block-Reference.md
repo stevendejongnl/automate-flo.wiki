@@ -319,6 +319,34 @@ accountType (OBJECT ref, null)
 authority (OBJECT ref, null)
 ```
 
+## AccountSyncRequest — id 1230
+
+"Account sync request" in the UI. Extends `Action` directly. Confirmed
+null-safe on the real device.
+
+```
+header, onComplete
+accountName (OBJECT ref, null)
+accountType (OBJECT ref, null)
+authority (OBJECT ref, null)
+```
+
+## AccountSyncSetState — id 1020
+
+"Account sync set state" in the UI. Extends `SetStateAction` extends
+`Action` directly (same base class as `WifiSetState`/`BluetoothSetState`),
+plus the same accountName/accountType/authority trailing fields as
+`AccountSyncEnabled`/`AccountSyncRequest`. Confirmed null-safe on the real
+device.
+
+```
+header, onComplete
+state (OBJECT ref, boolean expression)
+accountName (OBJECT ref, null)
+accountType (OBJECT ref, null)
+authority (OBJECT ref, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
