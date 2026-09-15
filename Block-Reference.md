@@ -629,6 +629,17 @@ mode           (OBJECT ref, numeric expression, null)
 varCurrentMode (OBJECT ref, VariableExpr or null)
 ```
 
+## AppOpModeSet — id 1251
+
+"Set app op mode" in the UI. Extends `PackageAction` extends `Action` -- `packageName` (string expression), then `opstr` (string expression, the app-op name), `mode` (numeric expression, wrapped via `wrap_double`).
+
+```
+header, onComplete
+packageName (OBJECT ref, string expression, null)
+opstr       (OBJECT ref, string expression, null)
+mode        (OBJECT ref, numeric expression, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
