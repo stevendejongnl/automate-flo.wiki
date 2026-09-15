@@ -257,6 +257,18 @@ header, onComplete
 message, whenLogging
 ```
 
+## AccessibilityButton — id 1334
+
+"Accessibility button" in the UI. Extends `Action`. `displayId` is an
+`OBJECT ref` field left null in every sample -- the live edit screen shows
+no additional input fields, consistent with it being a picker with no
+required selection.
+
+```
+header, onComplete
+displayId (OBJECT ref, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
