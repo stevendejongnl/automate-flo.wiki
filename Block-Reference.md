@@ -673,6 +673,18 @@ varStatsStartTimestamp   (OBJECT ref, VariableExpr or null)
 varStatsEndTimestamp     (OBJECT ref, VariableExpr or null)
 ```
 
+## AppWidgetConfigure — id 1421
+
+"App widget configure" in the UI. Extends `Action` directly, no version gates. Fields: `title` (string expression), `hostCategories` (numeric expression), `varInterfaceUri`, `varHostCategory` (VariableExpr, raw pass-through).
+
+```
+header, onComplete
+title           (OBJECT ref, string expression, null)
+hostCategories  (OBJECT ref, numeric expression, null)
+varInterfaceUri (OBJECT ref, VariableExpr or null)
+varHostCategory (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
