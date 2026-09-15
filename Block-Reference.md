@@ -473,6 +473,16 @@ header, onComplete
 title (OBJECT ref, string expression, null)
 ```
 
+## AmbientLight — id 1004
+
+"Ambient light" in the UI. Extends `LevelDecision` extends `IntermittentDecision` extends `Decision` -- no extra fields beyond minLevel/maxLevel/varLevel. Identical in shape to `BatteryLevel`; the real class extends an intermediate `SensorLevelDecision` for its runtime sensor-polling behavior, but that adds no wire-serialized fields.
+
+```
+header
+onPositive, onNegative, continuity
+minLevel, maxLevel, varLevel
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
