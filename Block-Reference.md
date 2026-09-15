@@ -428,6 +428,17 @@ onPositive, onNegative, continuity
 
 Identical in shape to `WifiEnabled`/`BluetoothEnabled`.
 
+## AirplaneModeSetState — id 1165
+
+"Set airplane mode state" in the UI. Extends `SetStateAction` extends `Action`.
+
+```
+header, onComplete
+state   (OBJECT ref, boolean-valued expression)
+```
+
+Identical in shape to `WifiSetState`/`BluetoothSetState` -- same boolean-expression encoding caveat applies (see `WifiSetState` above).
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
