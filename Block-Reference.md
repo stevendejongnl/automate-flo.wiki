@@ -483,6 +483,16 @@ onPositive, onNegative, continuity
 minLevel, maxLevel, varLevel
 ```
 
+## AmbientTemperature — id 1005
+
+"Ambient temperature" in the UI. Identical in shape to `AmbientLight`/`BatteryLevel` -- `LevelDecision`, no extra fields.
+
+```
+header
+onPositive, onNegative, continuity
+minLevel, maxLevel, varLevel
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
