@@ -282,6 +282,28 @@ username (OBJECT ref, null)
 password (OBJECT ref, null)
 ```
 
+## AccountPick — id 1000
+
+"Account pick?" in the UI. Extends `ActivityDecision` extends `Decision`
+directly (like `ExpressionDecision`, no continuity field). The live edit
+screen only shows "Show window directly if possible" (`startActivity`)
+and two output variables; `timeout`/`notificationChannelId`/`accountType`
+aren't UI-visible but are always present in the wire format per source
+(version gates 9 and 77 are always satisfied). Confirmed null-safe on
+the real device -- this is the picker-block null-field escape hatch
+described in HANDOFF.md, so unlike `Goto` this block did not need to be
+skipped.
+
+```
+header, onPositive, onNegative
+timeout (OBJECT ref, null)
+startActivity (OBJECT ref, null)
+notificationChannelId (OBJECT ref, null)
+accountType (OBJECT ref, null)
+varPickedAccountName (VariableExpr, null)
+varPickedAccountType (VariableExpr, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
