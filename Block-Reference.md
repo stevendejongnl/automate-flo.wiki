@@ -417,6 +417,17 @@ protocol (OBJECT ref, null)
 tcpipPort (OBJECT ref, null)
 ```
 
+## AirplaneModeEnabled — id 1003
+
+"Airplane mode enabled?" in the UI. Extends `IntermittentDecision` extends `Decision` **directly** — no fields beyond the Decision base (onPositive, onNegative, continuity).
+
+```
+header
+onPositive, onNegative, continuity
+```
+
+Identical in shape to `WifiEnabled`/`BluetoothEnabled`.
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
