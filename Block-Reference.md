@@ -525,6 +525,110 @@ varForegroundPackageName (OBJECT ref, VariableExpr or null)
 varForegroundClassName   (OBJECT ref, VariableExpr or null)
 ```
 
+## AppInstalled — id 1007
+
+"App installed?" in the UI. Extends `IntermittentDecision` directly, plus `packageName` (nullable string expression) and 8 variable-reference fields (raw `VariableExpr`, no wrapping): `varPackageName`, `varDisplayName`, `varVersionCode`, `varVersionName`, `varCacheSize`, `varDataSize`, `varCodeSize`, `varSourceDirs`. Several are version-gated in source (19/48/48/64/64/64/96) but all gates are always satisfied at this library's target version 114.
+
+```
+header
+onPositive, onNegative, continuity
+packageName (OBJECT ref, string expression, null)
+varPackageName, varDisplayName, varVersionCode, varVersionName,
+varCacheSize, varDataSize, varCodeSize, varSourceDirs (OBJECT ref, VariableExpr or null, x8)
+```
+
+## AppKillBackground — id 1008
+
+"Kill app background" in the UI. Extends `PackageAction` extends `Action` -- one `packageName` field. Identical in shape to `AppClearCache`/`AppKill`.
+
+```
+header, onComplete
+packageName (OBJECT ref, string expression -- literal wrapper via StringExpr)
+```
+
+## AppList — id 1305
+
+"List apps" in the UI. Extends `Action` directly. Four optional numeric-expression fields (`flagsInclude`, `flagsExclude`, `states`, `categories` -- bitmask/enum values, wrapped via `wrap_double`), then two variable-reference fields (`varPackageNames`, `varDisplayNames`, raw pass-through).
+
+```
+header, onComplete
+flagsInclude, flagsExclude, states, categories (OBJECT ref, numeric expression or null, x4)
+varPackageNames, varDisplayNames (OBJECT ref, VariableExpr or null, x2)
+```
+
+## AppNotificationsEnabled — id 1242
+
+"App notifications enabled?" in the UI. Extends `Decision` **directly** -- onPositive/onNegative only, no continuity, plus one `packageName` string-expression field. Same "Decision used directly" family as `AndroidVersion`/`ExpressionDecision`/`AccountPick`/`ActivityStartResult`.
+
+```
+header
+onPositive, onNegative
+packageName (OBJECT ref, string expression, null)
+```
+
+## AppNotificationsPriorityGet — id 1306
+
+"Get app notifications priority" in the UI. Extends `Action` directly -- `packageName` (string expression), `varPriority` (VariableExpr, raw pass-through).
+
+```
+header, onComplete
+packageName (OBJECT ref, string expression, null)
+varPriority (OBJECT ref, VariableExpr or null)
+```
+
+## AppNotificationsPrioritySet — id 1307
+
+"Set app notifications priority" in the UI. Extends `Action` directly -- `packageName` (string expression), `priority` (numeric expression, wrapped via `wrap_double`).
+
+```
+header, onComplete
+packageName (OBJECT ref, string expression, null)
+priority    (OBJECT ref, numeric expression, null)
+```
+
+## AppNotificationsSetState — id 1243
+
+"Set app notifications state" in the UI. Extends `Action` directly -- `packageName` (string expression), `state` (boolean-valued expression, wrapped via `wrap_bool` -- same pattern as `WifiSetState`).
+
+```
+header, onComplete
+packageName (OBJECT ref, string expression, null)
+state       (OBJECT ref, boolean-valued expression via DoubleExpr 1.0/0.0, null)
+```
+
+## AppNotificationsVisibilityGet — id 1308
+
+"Get app notifications visibility" in the UI. Extends `Action` directly -- `packageName` (string expression), `varVisibility` (VariableExpr, raw pass-through). Same shape as `AppNotificationsPriorityGet`.
+
+```
+header, onComplete
+packageName   (OBJECT ref, string expression, null)
+varVisibility (OBJECT ref, VariableExpr or null)
+```
+
+## AppNotificationsVisibilitySet — id 1309
+
+"Set app notifications visibility" in the UI. Extends `Action` directly -- `packageName` (string expression), `visibility` (numeric expression, wrapped via `wrap_double`). Same shape as `AppNotificationsPrioritySet`.
+
+```
+header, onComplete
+packageName (OBJECT ref, string expression, null)
+visibility  (OBJECT ref, numeric expression, null)
+```
+
+## AppOpMode — id 1250
+
+"App op mode" in the UI. Extends `Decision` **directly** -- onPositive/onNegative only, no continuity. Fields: `packageName` (string expression), `opstr` (string expression -- the app-op name, e.g. `"android:fine_location"`), `mode` (numeric expression, wrapped via `wrap_double`), `varCurrentMode` (VariableExpr, raw pass-through). Same "Decision used directly" family as `AndroidVersion`/`AppNotificationsEnabled`/`ExpressionDecision`/`AccountPick`/`ActivityStartResult`.
+
+```
+header
+onPositive, onNegative
+packageName    (OBJECT ref, string expression, null)
+opstr          (OBJECT ref, string expression, null)
+mode           (OBJECT ref, numeric expression, null)
+varCurrentMode (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
