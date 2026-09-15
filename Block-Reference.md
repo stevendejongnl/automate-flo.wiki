@@ -451,6 +451,19 @@ varAlarmTimestamp (OBJECT ref, VariableExpr or null)
 
 Same raw pass-through convention as `LevelDecision`'s `varLevel` -- no wrapping, caller passes a `VariableExpr` instance or `None` directly.
 
+## AlarmAdd — id 1182
+
+"Add alarm" in the UI. Extends `Action` directly.
+
+```
+header, onComplete
+timeOfDay (OBJECT ref, numeric expression -- millis since midnight, null)
+weekdays  (OBJECT ref, numeric expression -- day-of-week bitmask, null)
+label     (OBJECT ref, string expression, null)
+soundUri  (OBJECT ref, string expression, null)
+vibrate   (OBJECT ref, boolean expression, null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
