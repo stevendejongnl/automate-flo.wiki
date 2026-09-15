@@ -758,6 +758,262 @@ varAtomic (OBJECT ref, VariableExpr or null)
 delta     (OBJECT ref, numeric expression, null)
 ```
 
+## AtomicClearAll — id 1254
+
+"Atomic clear all" in the UI. Extends `Action` directly -- no extra fields at all (clears every atomic-variable register for the flow, no configuration).
+
+```
+header, onComplete
+```
+
+## AtomicCompareAndStore — id 1255
+
+"Atomic compare and store" in the UI. Extends `AtomicDecision` extends `Decision` -- onPositive/onNegative, not onComplete. `varAtomic`/`expect` duplicated inline per this library's convention (see `AtomicAdd`).
+
+```
+header
+onPositive, onNegative
+varAtomic (OBJECT ref, VariableExpr or null)
+expect    (OBJECT ref, generic expression, null)
+```
+
+## AtomicLoad — id 1256
+
+"Atomic load" in the UI. Extends `AtomicAction` extends `Action` -- `varAtomic` duplicated inline (see `AtomicAdd`). Single field: `varAtomic` (VariableExpr) -- loads the previously atomically-stored value back into this variable.
+
+```
+header, onComplete
+varAtomic (OBJECT ref, VariableExpr or null)
+```
+
+## AtomicStore — id 1257
+
+"Atomic store" in the UI. Extends `AtomicAction` extends `Action` -- `varAtomic` duplicated inline (see `AtomicAdd`). Single field: `varAtomic` (VariableExpr) -- atomically stores this variable's current value.
+
+```
+header, onComplete
+varAtomic (OBJECT ref, VariableExpr or null)
+```
+
+## AttentionLight — id 1205
+
+"Attention light" in the UI. Extends `SetStateAction` extends `Action` -- `state` duplicated inline per this library's convention (not modeled as a shared Python base, same as `AtomicAction`). Fields, in order: `state` (generic expression, inherited from SetStateAction), `color` (generic expression, this block's own).
+
+```
+header, onComplete
+state (OBJECT ref, generic expression, null)
+color (OBJECT ref, generic expression, null)
+```
+
+## AudioDeviceConnected — id 1329
+
+"Audio device connected?" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. All fields below are version-gated in the app (some require version>=110) but this library always writes version 114, so every gate is always satisfied and every field is always present.
+
+```
+header
+onPositive, onNegative, continuity
+deviceType, deviceMode, deviceBrand, deviceAddress (OBJECT ref, generic expression, null)
+varConnectedDeviceType, varConnectedDeviceMode, varConnectedDeviceBrand,
+varConnectedDeviceAddress, varConnectedDeviceId (OBJECT ref, VariableExpr or null)
+```
+
+## AudioDeviceRecording — id 1349
+
+"Audio device recording?" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity.
+
+```
+header
+onPositive, onNegative, continuity
+deviceType, deviceBrand, audioSource (OBJECT ref, generic expression, null)
+varRecordingDeviceType, varRecordingDeviceBrand, varRecordedAudioSource (OBJECT ref, VariableExpr or null)
+```
+
+## AudioPlayerControl — id 1152
+
+"Audio player control" in the UI. Extends `Action` directly. The `position` field is version-gated (version>=79) in the app but this library always writes version 114, so it is always present.
+
+```
+header, onComplete
+command, position, method, packageName, className (OBJECT ref, generic expression, null)
+```
+
+## AudioRecordStart — id 1015
+
+"Start audio recording" in the UI. Extends `IntermittentAction` extends `Action` -- onComplete/continuity. `audioDeviceId` (version>=110) and `focus` (version>=80) are version-gated in the app but this library always writes version 114, so both are always present. `notificationChannelId` has a pre-77 compatibility-wrapping branch in the app's reader that never triggers at version 114, so it is read/written as a plain generic expression here.
+
+```
+header, onComplete, continuity
+source, audioDeviceId, focus, encoding, quality, maxDuration,
+notificationChannelId, targetPath (OBJECT ref, generic expression, null)
+varAudioFile (OBJECT ref, VariableExpr or null)
+```
+
+## AudioRecordStop — id 1016
+
+"Stop audio recording" in the UI. Extends `Action` directly -- no extra fields (stops whatever recording `AudioRecordStart` started).
+
+```
+header, onComplete
+```
+
+## AudioStreamMuted — id 1317
+
+"Audio stream muted?" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. Single field: `stream` (generic expression).
+
+```
+header
+onPositive, onNegative, continuity
+stream (OBJECT ref, generic expression, null)
+```
+
+## AudioStreamSetMute — id 1318
+
+"Set audio stream mute" in the UI. Extends `SetStateAction` extends `Action` -- `state` duplicated inline (see `AttentionLight`). Fields, in order: `state` (inherited from SetStateAction), `stream`, `playSound`, `showPopup` (this block's own).
+
+```
+header, onComplete
+state, stream, playSound, showPopup (OBJECT ref, generic expression, null)
+```
+
+## AudioVolume — id 1017
+
+"Audio volume" in the UI. Extends `LevelDecision` extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity/minLevel/maxLevel/varLevel. Single extra field: `stream` (generic expression), written after varLevel.
+
+```
+header
+onPositive, onNegative, continuity
+minLevel, maxLevel (OBJECT ref, numeric expression, null)
+varLevel (OBJECT ref, VariableExpr or null)
+stream (OBJECT ref, generic expression, null)
+```
+
+## AudioVolumeSet — id 1018
+
+"Set audio volume" in the UI. Extends `Action` directly. Fields, in order: `stream`, `level`, `playSound`, `showPopup` (all generic expressions).
+
+```
+header, onComplete
+stream, level, playSound, showPopup (OBJECT ref, generic expression, null)
+```
+
+## BarcodeScan — id 1411
+
+"Scan barcode" in the UI. Extends `Action` directly. Fields, in order: `uri`, `formats` (generic expressions), `varRawValues`, `varFormats`, `varBoundingBoxes` (VariableExpr output vars).
+
+```
+header, onComplete
+uri, formats (OBJECT ref, generic expression, null)
+varRawValues, varFormats, varBoundingBoxes (OBJECT ref, VariableExpr or null)
+```
+
+## BatteryCharging — id 1369
+
+"Battery charging?" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. Single field: `varUntilFullyCharged` (VariableExpr output var).
+
+```
+header
+onPositive, onNegative, continuity
+varUntilFullyCharged (OBJECT ref, VariableExpr or null)
+```
+
+## BatteryProperties — id 1370
+
+"Battery properties" in the UI. Extends `Action` directly. 9 output-variable fields, in order: `varCapacity`, `varRemainingPercent`, `varRemainingCharge`, `varRemainingEnergy`, `varUsageCurrentNow`, `varUsageCurrentAverage`, `varVoltage`, `varTemperature`, `varTechnology` (all VariableExpr).
+
+```
+header, onComplete
+varCapacity, varRemainingPercent, varRemainingCharge, varRemainingEnergy,
+varUsageCurrentNow, varUsageCurrentAverage, varVoltage, varTemperature,
+varTechnology (OBJECT ref, VariableExpr or null)
+```
+
+## BluetoothDeviceActiveSet — id 1383
+
+"Set active Bluetooth device" in the UI. Extends `Decision` directly (no continuity field, like `AndroidVersion`/`ActivityStartResult`). Fields, in order: `profile` (generic expression), `deviceAddress`, `deviceName` (both wrapped so plain Python strings can be passed directly, like `BluetoothDeviceConnected`).
+
+```
+header
+onPositive, onNegative
+profile (OBJECT ref, generic expression, null)
+deviceAddress, deviceName (OBJECT ref, StringExpr or null)
+```
+
+## BluetoothDeviceBondCreate — id 1371
+
+"Create Bluetooth device bond" in the UI. Extends `Decision` directly (no continuity field). Fields, in order: `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`).
+
+```
+header
+onPositive, onNegative
+deviceAddress, deviceName (OBJECT ref, StringExpr or null)
+```
+
+## BluetoothDeviceBondRemove — id 1393
+
+"Remove Bluetooth device bond" in the UI. Extends `Decision` directly (no continuity field). Fields, in order: `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`).
+
+```
+header
+onPositive, onNegative
+deviceAddress, deviceName (OBJECT ref, StringExpr or null)
+```
+
+## BluetoothDeviceConnect — id 1211
+
+"Connect Bluetooth device" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. Fields, in order: `profile` (generic expression), `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`).
+
+```
+header
+onPositive, onNegative, continuity
+profile (OBJECT ref, generic expression, null)
+deviceAddress, deviceName (OBJECT ref, StringExpr or null)
+```
+
+## BluetoothDeviceDisconnect — id 1270
+
+"Disconnect Bluetooth device" in the UI. Extends `Action` directly. Fields, in order: `profile` (generic expression), `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`).
+
+```
+header, onComplete
+profile (OBJECT ref, generic expression, null)
+deviceAddress, deviceName (OBJECT ref, StringExpr or null)
+```
+
+## BluetoothDevicePick — id 1154
+
+"Pick Bluetooth device" in the UI. Extends `ActivityDecision` extends `Decision` -- onPositive/onNegative, not onComplete. `ActivityDecision`'s own fields (`timeout`, `startActivity`, `notificationChannelId`) duplicated inline per this library's convention (see `ActivityStartResult`), followed by this block's own fields. `deviceClass` (version>=39) and `pairedOnly` (version>=108) are version-gated in the app but this library always writes version 114, so both are always present.
+
+```
+header
+onPositive, onNegative
+timeout, startActivity, notificationChannelId (OBJECT ref, generic expression, null)
+deviceClass, pairedOnly (OBJECT ref, generic expression, null)
+varDeviceName, varDeviceAddress, varDeviceClass (OBJECT ref, VariableExpr or null)
+```
+
+## BluetoothDeviceScan — id 1277
+
+"Scan Bluetooth devices" in the UI. Extends `Action` directly. `connectableOnly` (version>=97), `varDeviceAdvertisements` (version>=54), `varDeviceRssis` (version>=52) are version-gated in the app but this library always writes version 114, so all are always present.
+
+```
+header, onComplete
+mode, deviceClass, connectableOnly, pairedOnly (OBJECT ref, generic expression, null)
+varDeviceNames, varDeviceAddresses, varDeviceAdvertisements, varDeviceRssis (OBJECT ref, VariableExpr or null)
+```
+
+## BluetoothGattRead — id 1372
+
+"Read Bluetooth GATT characteristic" in the UI. Extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity. Fields, in order: `deviceAddress`, `deviceName` (both wrap_str, like `BluetoothDeviceConnected`), `serviceUuid`, `serviceInstanceId`, `characteristicUuid`, `characteristicInstanceId`, `valueFormat`, `valueOffset` (generic expressions), `varResult` (VariableExpr output var).
+
+```
+header
+onPositive, onNegative, continuity
+deviceAddress, deviceName (OBJECT ref, StringExpr or null)
+serviceUuid, serviceInstanceId, characteristicUuid, characteristicInstanceId,
+valueFormat, valueOffset (OBJECT ref, generic expression, null)
+varResult (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
