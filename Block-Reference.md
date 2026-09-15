@@ -439,6 +439,18 @@ state   (OBJECT ref, boolean-valued expression)
 
 Identical in shape to `WifiSetState`/`BluetoothSetState` -- same boolean-expression encoding caveat applies (see `WifiSetState` above).
 
+## Alarm — id 1210
+
+"Alarm" in the UI. Extends `IntermittentDecision` extends `Decision` directly, plus one extra field: `varAlarmTimestamp`, a `VariableExpr` reference (or null) the block writes the next alarm's epoch-seconds trigger time into.
+
+```
+header
+onPositive, onNegative, continuity
+varAlarmTimestamp (OBJECT ref, VariableExpr or null)
+```
+
+Same raw pass-through convention as `LevelDecision`'s `varLevel` -- no wrapping, caller passes a `VariableExpr` instance or `None` directly.
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
