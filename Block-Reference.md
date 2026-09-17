@@ -1102,6 +1102,22 @@ valueFormat, valueOffset (OBJECT ref, generic expression, null)
 varResult (OBJECT ref, VariableExpr or null)
 ```
 
+## BroadcastReceive — id 1022
+[Official docs](https://llamalab.com/automate/doc/block/broadcast_receive.html)
+
+"Broadcast received" in the UI. Extends `Action` directly -- onComplete only, no continuity. Fields, in order: `action` (required string expression, wrap_str -- Automate raises `RequiredArgumentNullException` at runtime if null, so this library requires it too), `categories` (nullable expression, an array of category strings -- passed through raw, not wrap_str'd), `uriScheme`, `uriAuthority`, `uriPath`, `mimeType` (nullable string expressions, wrap_str), `useSticky` (nullable boolean-valued expression, wrap_bool -- same "encode as DoubleExpr(1.0/0.0), not the raw boxed-Boolean wire type" rule as `WifiSetState`), then 5 output-variable fields: `varBroadcastAction`, `varBroadcastCategories`, `varBroadcastUri`, `varBroadcastMimeType`, `varBroadcastExtras` (VariableExpr).
+
+```
+header
+onComplete
+action (OBJECT ref, StringExpr -- required, non-null)
+categories (OBJECT ref, generic expression, null)
+uriScheme, uriAuthority, uriPath, mimeType (OBJECT ref, StringExpr or null)
+useSticky (OBJECT ref, DoubleExpr 1.0/0.0 or null)
+varBroadcastAction, varBroadcastCategories, varBroadcastUri,
+varBroadcastMimeType, varBroadcastExtras (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
