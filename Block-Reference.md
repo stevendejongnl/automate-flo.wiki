@@ -1201,6 +1201,32 @@ onPositive, onNegative, continuity
 state, subscriptionId (OBJECT ref, DoubleExpr or null)
 ```
 
+## CellSignalLevel — id 1030
+[Official docs](https://llamalab.com/automate/doc/block/cell_signal_level.html)
+
+"Cell signal level" in the UI. Extends `LevelDecision` extends `IntermittentDecision` extends `Decision` -- onPositive/onNegative/continuity/minLevel/maxLevel/varLevel from the base (same shape as `BatteryLevel`), plus one field of its own: `subscriptionId` (wrap_double).
+
+```
+header
+onPositive, onNegative, continuity
+minLevel, maxLevel (OBJECT ref, generic expression, null)
+varLevel (OBJECT ref, VariableExpr or null)
+subscriptionId (OBJECT ref, DoubleExpr or null)
+```
+
+## CaptureImage — id 1031
+[Official docs](https://llamalab.com/automate/doc/block/capture_image.html)
+
+"Capture image" in the UI. Extends `ActivityDecision` extends `Decision` directly (onPositive/onNegative, no continuity -- same family as `AppPick`), flattening `ActivityDecision`'s `timeout`/`startActivity`/`notificationChannelId` (raw pass-through) inline, then adding its own `packageName`/`targetPath` (wrap_str) and `varImageFile` (VariableExpr, raw pass-through).
+
+```
+header
+onPositive, onNegative
+timeout, startActivity, notificationChannelId (OBJECT ref, generic expression, null)
+packageName, targetPath (OBJECT ref, StringExpr or null)
+varImageFile (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
