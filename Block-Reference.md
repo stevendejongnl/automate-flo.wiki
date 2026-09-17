@@ -1118,6 +1118,20 @@ varBroadcastAction, varBroadcastCategories, varBroadcastUri,
 varBroadcastMimeType, varBroadcastExtras (OBJECT ref, VariableExpr or null)
 ```
 
+## BroadcastSend — id 1023
+[Official docs](https://llamalab.com/automate/doc/block/broadcast_send.html)
+
+"Broadcast" in the UI. Extends `Action` directly, mirroring the IntentAction field layout inline (same shape as `ActivityStart`) -- onComplete only, no continuity. Unlike `ActivityStart`, no field is required. Fields, in order: `packageName`, `className`, `action`, `uri`, `mimeType` (nullable string expressions, wrap_str), `categories` (nullable expression, array of strings, raw pass-through), `extras` (nullable expression, a bundle, raw pass-through), `flags` (nullable numeric-valued expression, wrap_double).
+
+```
+header
+onComplete
+packageName, className, action, uri, mimeType (OBJECT ref, StringExpr or null)
+categories (OBJECT ref, generic expression, null)
+extras (OBJECT ref, generic expression, null)
+flags (OBJECT ref, DoubleExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
