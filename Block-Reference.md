@@ -1227,6 +1227,46 @@ packageName, targetPath (OBJECT ref, StringExpr or null)
 varImageFile (OBJECT ref, VariableExpr or null)
 ```
 
+## ComposeEmail — id 1034
+[Official docs](https://llamalab.com/automate/doc/block/compose_email.html)
+
+"Compose email" in the UI. Extends `EmailAction` extends `Action` directly, flattening `EmailAction`'s 6 fields inline (same convention as `CallIncoming` flattens `CallEvent`), plus its own `packageName` -- onComplete only, no continuity. `to`/`cc`/`bcc`/`attachments` are multi-value expressions, raw pass-through (not wrap_str). `subject`/`message`/`packageName` are plain string expressions, wrap_str. No field is required.
+
+```
+header
+onComplete
+to, cc, bcc (OBJECT ref, generic multi-value expression, null)
+subject, message (OBJECT ref, StringExpr or null)
+attachments (OBJECT ref, generic multi-value expression, null)
+packageName (OBJECT ref, StringExpr or null)
+```
+
+## ComposeMms — id 1035
+[Official docs](https://llamalab.com/automate/doc/block/compose_mms.html)
+
+"Compose MMS" in the UI. Extends `Action` directly -- onComplete only, no continuity. `phoneNumber` is a multi-value expression, raw pass-through. `subject`/`message`/`packageName` are plain string expressions, wrap_str. `attachment` is a single file-path expression, raw pass-through. No field is required.
+
+```
+header
+onComplete
+phoneNumber (OBJECT ref, generic multi-value expression, null)
+subject, message (OBJECT ref, StringExpr or null)
+attachment (OBJECT ref, generic expression, null)
+packageName (OBJECT ref, StringExpr or null)
+```
+
+## ComposeSms — id 1036
+[Official docs](https://llamalab.com/automate/doc/block/compose_sms.html)
+
+"Compose SMS" in the UI. Extends `Action` directly -- onComplete only, no continuity. `phoneNumber` is a multi-value expression, raw pass-through. `message`/`packageName` are plain string expressions, wrap_str. No field is required.
+
+```
+header
+onComplete
+phoneNumber (OBJECT ref, generic multi-value expression, null)
+message, packageName (OBJECT ref, StringExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
