@@ -1132,6 +1132,75 @@ extras (OBJECT ref, generic expression, null)
 flags (OBJECT ref, DoubleExpr or null)
 ```
 
+## CallAnswer — id 1024
+[Official docs](https://llamalab.com/automate/doc/block/call_answer.html)
+
+"Answer call" in the UI. Extends `Action` directly -- no extra fields at all (answers the current ringing call, no configuration).
+
+```
+header
+onComplete
+```
+
+## CallEnd — id 1025
+[Official docs](https://llamalab.com/automate/doc/block/call_end.html)
+
+"End call" in the UI. Extends `Action` directly -- no extra fields at all (ends the current call, no configuration).
+
+```
+header
+onComplete
+```
+
+## CallIncoming — id 1026
+[Official docs](https://llamalab.com/automate/doc/block/call_incoming.html)
+
+"Call incoming" in the UI. Extends `IntermittentAction` directly, flattening the abstract `CallEvent` base's fields inline (same shared layout also used by `CallOutgoing`) -- onComplete/continuity, then `phoneNumber` (wrap_str), `subscriptionId` (wrap_double), `varPhoneNumber`, `varSubscriptionId` (VariableExpr, raw pass-through). Fires when an incoming call is detected (ringing/answered/missed).
+
+```
+header
+onComplete, continuity
+phoneNumber (OBJECT ref, StringExpr or null)
+subscriptionId (OBJECT ref, DoubleExpr or null)
+varPhoneNumber, varSubscriptionId (OBJECT ref, VariableExpr or null)
+```
+
+## CallNumber — id 1027
+[Official docs](https://llamalab.com/automate/doc/block/call_number.html)
+
+"Call number" in the UI. Extends `Action` directly, flattening the abstract `DialerAction` base's 3 fields inline plus its own `flags` field -- onComplete only, no continuity. `phoneNumber` is required (wrap_str -- the real app throws `RequiredArgumentNullException` at runtime if it resolves to null). `subscriptionId`, `simSlotIndex`, `flags` are optional (all wrap_double).
+
+```
+header
+onComplete
+phoneNumber (OBJECT ref, StringExpr -- required, non-null)
+subscriptionId, simSlotIndex, flags (OBJECT ref, DoubleExpr or null)
+```
+
+## CallOutgoing — id 1028
+[Official docs](https://llamalab.com/automate/doc/block/call_outgoing.html)
+
+"Call outgoing" in the UI. Same shared `CallEvent` field layout as `CallIncoming` (extends `IntermittentAction` directly) -- fires when an outgoing call is placed.
+
+```
+header
+onComplete, continuity
+phoneNumber (OBJECT ref, StringExpr or null)
+subscriptionId (OBJECT ref, DoubleExpr or null)
+varPhoneNumber, varSubscriptionId (OBJECT ref, VariableExpr or null)
+```
+
+## CallState — id 1029
+[Official docs](https://llamalab.com/automate/doc/block/call_state.html)
+
+"Call state?" in the UI. Extends `IntermittentDecision` directly -- onPositive/onNegative/continuity, then `state` (a call-state constant: idle/ringing/offhook) and `subscriptionId` (both wrap_double).
+
+```
+header
+onPositive, onNegative, continuity
+state, subscriptionId (OBJECT ref, DoubleExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
