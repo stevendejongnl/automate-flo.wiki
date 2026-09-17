@@ -1267,6 +1267,269 @@ phoneNumber (OBJECT ref, generic multi-value expression, null)
 message, packageName (OBJECT ref, StringExpr or null)
 ```
 
+## ContactQuery — id 1037
+[Official docs](https://llamalab.com/automate/doc/block/contact_query.html)
+
+"Contact query" in the UI. Extends `Decision` directly (onPositive/onNegative, no continuity -- same family as `AppPick`). `queryValue`/`valueType` are plain string expressions, wrap_str. The remaining 8 fields are VariableExpr output bindings, raw pass-through: `varDisplayName`, `varNickname`, `varCompany`, `varPhoneNumber`, `varEmail`, `varPostalAddress`, `varGroups`, `varUri`.
+
+```
+header
+onPositive, onNegative
+queryValue, valueType (OBJECT ref, StringExpr or null)
+varDisplayName, varNickname, varCompany, varPhoneNumber, varEmail,
+varPostalAddress, varGroups, varUri (OBJECT ref, VariableExpr or null)
+```
+
+## ContactPick — id 1038
+[Official docs](https://llamalab.com/automate/doc/block/contact_pick.html)
+
+"Contact pick" in the UI. Extends `ActivityDecision` extends `Decision` directly (onPositive/onNegative, no continuity -- same family as `CaptureImage`), flattening `ActivityDecision`'s `timeout`/`startActivity`/`notificationChannelId` (raw pass-through) inline, then adding one field of its own: `varContactUri` (VariableExpr, raw pass-through).
+
+```
+header
+onPositive, onNegative
+timeout, startActivity, notificationChannelId (OBJECT ref, generic expression, null)
+varContactUri (OBJECT ref, VariableExpr or null)
+```
+
+## ContentRead — id 1039
+[Official docs](https://llamalab.com/automate/doc/block/content_read.html)
+
+"Read content" in the UI. Extends `Action` directly -- onComplete only, no continuity. `sourceUri` is required (wrap_str -- `RequiredArgumentNullException` at runtime if null). `targetPath` is optional (wrap_str). Then 3 VariableExpr output fields, raw pass-through: `varContentFile`, `varContentDisplayName`, `varContentMimeType`.
+
+```
+header
+onComplete
+sourceUri (OBJECT ref, StringExpr -- required, non-null)
+targetPath (OBJECT ref, StringExpr or null)
+varContentFile, varContentDisplayName, varContentMimeType (OBJECT ref, VariableExpr or null)
+```
+
+## ContentPick — id 1040
+[Official docs](https://llamalab.com/automate/doc/block/content_pick.html)
+
+"Content pick" in the UI. Extends `ActivityDecision` extends `Decision` directly (onPositive/onNegative, no continuity -- same family as `ContactPick`), flattening `ActivityDecision`'s `timeout`/`startActivity`/`notificationChannelId` (raw pass-through) inline, then adding `mimeType` (wrap_str), `persistent` (a boolean-valued expression, wrap_bool), `varContentUri` and `varContentMimeType` (VariableExpr, raw pass-through).
+
+```
+header
+onPositive, onNegative
+timeout, startActivity, notificationChannelId (OBJECT ref, generic expression, null)
+mimeType (OBJECT ref, StringExpr or null)
+persistent (OBJECT ref, DoubleExpr or null)
+varContentUri, varContentMimeType (OBJECT ref, VariableExpr or null)
+```
+
+## ContentShared — id 1041
+[Official docs](https://llamalab.com/automate/doc/block/content_shared.html)
+
+"Content shared" in the UI. Extends `Action` directly -- onComplete only, no continuity. `title`/`mimeType` are plain string expressions (wrap_str). `multiple` is a boolean-valued expression (wrap_bool). Then 4 VariableExpr output fields, raw pass-through: `varContentText`, `varContentSubject`, `varContentUri`, `varContentMimeType`. No field is required.
+
+```
+header
+onComplete
+title, mimeType (OBJECT ref, StringExpr or null)
+multiple (OBJECT ref, DoubleExpr or null)
+varContentText, varContentSubject, varContentUri, varContentMimeType (OBJECT ref, VariableExpr or null)
+```
+
+## ContentView — id 1042
+[Official docs](https://llamalab.com/automate/doc/block/content_view.html)
+
+"View content" in the UI. Extends `Action` directly -- onComplete only, no continuity. `uri` is required (wrap_str -- `RequiredArgumentNullException` at runtime if null). Optional `mimeType`/`packageName` (wrap_str) and `chooser` (a boolean-valued expression, wrap_bool).
+
+```
+header
+onComplete
+uri (OBJECT ref, StringExpr -- required, non-null)
+mimeType, packageName (OBJECT ref, StringExpr or null)
+chooser (OBJECT ref, DoubleExpr or null)
+```
+
+## DatePick — id 1043
+[Official docs](https://llamalab.com/automate/doc/block/date_pick.html)
+
+"Date pick" in the UI. Extends `ActivityDecision` extends `Decision` directly (onPositive/onNegative, no continuity -- same family as `ContentPick`), flattening `ActivityDecision`'s `timeout`/`startActivity`/`notificationChannelId` (raw pass-through) inline, then adding `title` (wrap_str), `style` and `initialTimestamp` (both wrap_double, a unix timestamp in seconds), and `varTimestamp` (VariableExpr, raw pass-through).
+
+```
+header
+onPositive, onNegative
+timeout, startActivity, notificationChannelId (OBJECT ref, generic expression, null)
+title (OBJECT ref, StringExpr or null)
+style, initialTimestamp (OBJECT ref, DoubleExpr or null)
+varTimestamp (OBJECT ref, VariableExpr or null)
+```
+
+## RingtoneGet — id 1044
+[Official docs](https://llamalab.com/automate/doc/block/ringtone_get.html)
+
+"Get ringtone" in the UI. Extends `RingtoneAction` extends `Action` directly, flattening `RingtoneAction`'s `ringtoneType` field inline (wrap_double, a ringtone-type constant: 1/2/4), plus its own `varSoundUri` (VariableExpr, raw pass-through) -- onComplete only, no continuity.
+
+```
+header
+onComplete
+ringtoneType (OBJECT ref, DoubleExpr or null)
+varSoundUri (OBJECT ref, VariableExpr or null)
+```
+
+## RingtoneSet — id 1045
+[Official docs](https://llamalab.com/automate/doc/block/ringtone_set.html)
+
+"Set ringtone" in the UI. Extends `RingtoneAction` extends `Action` directly, same family as `RingtoneGet`, flattening `ringtoneType` inline (wrap_double), plus its own required `soundUri` (wrap_str -- `RequiredArgumentNullException` at runtime if null).
+
+```
+header
+onComplete
+ringtoneType (OBJECT ref, DoubleExpr or null)
+soundUri (OBJECT ref, StringExpr -- required, non-null)
+```
+
+## DeviceDocked — id 1047
+[Official docs](https://llamalab.com/automate/doc/block/device_docked.html)
+
+"Device docked?" in the UI. Extends `IntermittentDecision` directly -- onPositive/onNegative/continuity, plus one field of its own: `modes` (a dock-mode bitmask, wrap_double).
+
+```
+header
+onPositive, onNegative, continuity
+modes (OBJECT ref, DoubleExpr or null)
+```
+
+## DeviceLock — id 1048
+[Official docs](https://llamalab.com/automate/doc/block/device_lock.html)
+
+"Lock device" in the UI. Extends `Action` directly -- no extra fields at all (locks the device now, no configuration).
+
+```
+header
+onComplete
+```
+
+## DeviceOrientation — id 1049
+[Official docs](https://llamalab.com/automate/doc/block/device_orientation.html)
+
+"Device orientation" in the UI. Extends `IntermittentDecision` directly -- onPositive/onNegative/continuity, then `targetAzimuth`/`targetPitch`/`targetRoll`/`tolerance` (all wrap_double), then 3 VariableExpr output fields, raw pass-through: `varCurrentAzimuth`, `varCurrentPitch`, `varCurrentRoll`.
+
+```
+header
+onPositive, onNegative, continuity
+targetAzimuth, targetPitch, targetRoll, tolerance (OBJECT ref, DoubleExpr or null)
+varCurrentAzimuth, varCurrentPitch, varCurrentRoll (OBJECT ref, VariableExpr or null)
+```
+
+## DeviceUnlocked — id 1050
+[Official docs](https://llamalab.com/automate/doc/block/device_unlocked.html)
+
+"Device unlocked?" in the UI. Extends `IntermittentDecision` directly -- onPositive/onNegative/continuity, no extra fields of its own at all.
+
+```
+header
+onPositive, onNegative, continuity
+```
+
+## DialNumber — id 1051
+[Official docs](https://llamalab.com/automate/doc/block/dial_number.html)
+
+"Dial number" in the UI. Extends `DialerAction` extends `Action` directly, flattening `DialerAction`'s 3 fields inline (same as `CallNumber`, but with no extra field of its own and no required field) -- onComplete only, no continuity.
+
+```
+header
+onComplete
+phoneNumber (OBJECT ref, StringExpr or null)
+subscriptionId, simSlotIndex (OBJECT ref, DoubleExpr or null)
+```
+
+## DialogChoice — id 1052
+[Official docs](https://llamalab.com/automate/doc/block/dialog_choice.html)
+
+"Choice dialog" in the UI. Extends `ActivityDecision` extends `Decision` directly (onPositive/onNegative, no continuity -- same family as `DatePick`). Flattens `ActivityDecision`'s `timeout`/`startActivity`/`notificationChannelId` (raw pass-through) inline, then adds `title` (wrap_str), `choiceTitles`/`choiceDescriptions`/`preselected` (multi-value expressions, raw pass-through), `multiselect`/`noselect`/`sort` (boolean-valued expressions, wrap_bool), and `varSelectedIndices` (VariableExpr, raw pass-through).
+
+```
+header
+onPositive, onNegative
+timeout, startActivity, notificationChannelId (OBJECT ref, generic expression, null)
+title (OBJECT ref, StringExpr or null)
+choiceTitles, choiceDescriptions (OBJECT ref, generic multi-value expression, null)
+multiselect, noselect (OBJECT ref, DoubleExpr or null)
+preselected (OBJECT ref, generic multi-value expression, null)
+sort (OBJECT ref, DoubleExpr or null)
+varSelectedIndices (OBJECT ref, VariableExpr or null)
+```
+
+## DialogConfirm — id 1053
+[Official docs](https://llamalab.com/automate/doc/block/dialog_confirm.html)
+
+"Confirm dialog" in the UI. Extends `ActivityDecision` extends `Decision` directly, same family as `DialogChoice`. Flattens `ActivityDecision`'s `timeout`/`startActivity`/`notificationChannelId` (raw pass-through) inline, then adds `title`/`message`/`positive`/`negative` (wrap_str) and `linkify` (a bitmask, wrap_double).
+
+```
+header
+onPositive, onNegative
+timeout, startActivity, notificationChannelId (OBJECT ref, generic expression, null)
+title, message (OBJECT ref, StringExpr or null)
+linkify (OBJECT ref, DoubleExpr or null)
+positive, negative (OBJECT ref, StringExpr or null)
+```
+
+## DialogInput — id 1054
+[Official docs](https://llamalab.com/automate/doc/block/dialog_input.html)
+
+"Input dialog" in the UI. Extends `ActivityDecision` extends `Decision` directly, same family as `DialogConfirm`. Flattens `ActivityDecision`'s `timeout`/`startActivity`/`notificationChannelId` (raw pass-through) inline, then adds `title`/`regex`/`hint`/`prepopulate` (wrap_str), `inputType` (wrap_double), `suggestions` (multi-value expression, raw pass-through), and `varResultText` (VariableExpr, raw pass-through).
+
+**Caught by real-device verification, not source-reading alone**: the first implementation (aider-generated) silently dropped the `timeout`/`startActivity`/`notificationChannelId` write/read calls entirely -- since there is no Python `ActivityDecision` base class in this library (each concrete block flattens those 3 fields inline), a `super().write_fields()` call only reaches `Decision` and does *not* write them for free. The bug produced a byte stream 3 fields short, which Automate rejected outright ("Failed to read flow") even though every field was merely absent, not malformed. Every other `ActivityDecision`-family block already explicitly writes/reads those 3 fields -- this is the one place it was missed, caught immediately because step 4 of the methodology (real-device import) is not skippable.
+
+```
+header
+onPositive, onNegative
+timeout, startActivity, notificationChannelId (OBJECT ref, generic expression, null)
+title (OBJECT ref, StringExpr or null)
+inputType (OBJECT ref, DoubleExpr or null)
+regex, hint, prepopulate (OBJECT ref, StringExpr or null)
+suggestions (OBJECT ref, generic multi-value expression, null)
+varResultText (OBJECT ref, VariableExpr or null)
+```
+
+## DictionaryPut — id 1055
+[Official docs](https://llamalab.com/automate/doc/block/dictionary_put.html)
+
+"Dictionary put" in the UI. Extends `DictionarySubscriptAction` extends `Action` directly, flattening the base's `key` (generic expression, raw pass-through), `varDictionary` (VariableExpr, required -- `RequiredVariableMissingException` at runtime if null), and `varOldValue` (VariableExpr, raw pass-through) inline, plus its own `value` (generic expression, raw pass-through) and `type` (a conversion-type name, wrap_str) -- onComplete only, no continuity.
+
+```
+header
+onComplete
+key (OBJECT ref, generic expression, null)
+varDictionary (OBJECT ref, VariableExpr -- required, non-null)
+varOldValue (OBJECT ref, VariableExpr or null)
+value (OBJECT ref, generic expression, null)
+type (OBJECT ref, StringExpr or null)
+```
+
+## DictionaryRemove — id 1056
+[Official docs](https://llamalab.com/automate/doc/block/dictionary_remove.html)
+
+"Dictionary remove" in the UI. Same `DictionarySubscriptAction` base as `DictionaryPut`, with no extra fields of its own.
+
+```
+header
+onComplete
+key (OBJECT ref, generic expression, null)
+varDictionary (OBJECT ref, VariableExpr -- required, non-null)
+varOldValue (OBJECT ref, VariableExpr or null)
+```
+
+## DurationPick — id 1057
+[Official docs](https://llamalab.com/automate/doc/block/duration_pick.html)
+
+"Duration pick" in the UI. Extends `ActivityDecision` extends `Decision` directly, same family as `DialogConfirm`. Flattens `ActivityDecision`'s `timeout`/`startActivity`/`notificationChannelId` (raw pass-through) inline, then adds `title` (wrap_str), `signed`/`showSeconds` (wrap_bool), `initialDuration` (wrap_double, seconds), and `varDuration` (VariableExpr, raw pass-through).
+
+```
+header
+onPositive, onNegative
+timeout, startActivity, notificationChannelId (OBJECT ref, generic expression, null)
+title (OBJECT ref, StringExpr or null)
+signed, showSeconds (OBJECT ref, DoubleExpr or null)
+initialDuration (OBJECT ref, DoubleExpr or null)
+varDuration (OBJECT ref, VariableExpr or null)
+```
+
 ## Literal / expression types
 
 Not full blocks, but the wrapper types used for field values — see [[Format Specification]]#literal--expression-wrapper-types for the wire shapes.
